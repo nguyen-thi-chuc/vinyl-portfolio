@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Digital Portfolio — Đĩa Nhạc Tri Thức · Album Vinyl (VNU1001 · SIDE A) — Nguyễn Thị Chúc (MSV: 25031436 · K70 QLTT.B · VNU-USSH)." />
+  <title>Digital Portfolio · Đĩa Nhạc Tri Thức — Nguyễn Thị Chúc</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('vinyl_portfolio_theme_v1') === 'night') {
+          document.documentElement.setAttribute('data-theme', 'night');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top">
+  <!-- Nền không khí phòng thu & giấy bìa đĩa (ẩn khi in PDF) -->
+  <div class="studio-backdrop print-hide" aria-hidden="true">
+    <div class="paper-grain"></div>
+    <div class="ambient-orb orb-coral"></div>
+    <div class="ambient-orb orb-honey"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="groove-watermark"></div>
+  </div>
+
+  <a class="skip-link" href="#gioi-thieu">Chuyển tới nội dung chính</a>
+
+  <!-- =====================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (HEADER)
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <!-- Trái: Đĩa vinyl mini xoay nhẹ + NGUYỄN THỊ CHÚC · VNU1001 -->
+      <a href="#hero" class="brand" id="brandHomeLink" data-view-target="hero" aria-label="Quay về Bìa Album">
+        <span class="brand-vinyl" aria-hidden="true">
+          <span class="brand-vinyl-grooves"></span>
+          <span class="brand-vinyl-label">C</span>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name">NGUYỄN THỊ CHÚC</strong>
+          <small class="brand-sub">VNU1001 &middot; SIDE A</small>
+        </span>
+      </a>
+
+      <!-- Giữa: 4 nút chuyển trang SPA mượt mà -->
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li>
+            <a href="#hero" class="nav-link active" data-view-target="hero" aria-current="page">
+              BÌA ALBUM
+            </a>
+          </li>
+          <li>
+            <a href="#gioi-thieu" class="nav-link" data-view-target="gioi-thieu">
+              GIỚI THIỆU
+            </a>
+          </li>
+          <li>
+            <a href="#du-an" class="nav-link" data-view-target="du-an">
+              DỰ ÁN <span class="nav-count">6</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tong-ket" class="nav-link" data-view-target="tong-ket">
+              TỔNG KẾT
+            </a>
+          </li>
+        </ul>
+
+        <!-- Nút Xuất PDF trong menu di động -->
+        <button type="button" class="btn btn-coral nav-print-mobile js-print-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          XUẤT PDF
+        </button>
+      </nav>
+
+      <!-- Phải: Mã QR, Đổi chế độ Sáng/Tối, Xuất PDF -->
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn js-qr-btn"
+          id="navQrBtn"
+          aria-label="Mở mã QR chia sẻ Portfolio"
+          title="Mã QR chia sẻ nhanh"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M18 18h3v3h-3z"></path>
+            <path d="M21 14v1"></path>
+            <path d="M14 21h1"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggleBtn"
+          aria-label="Bật Chế độ Phòng thu ban đêm"
+          aria-pressed="false"
+          title="Chế độ Phòng thu ban đêm (Studio Night Mode)"
+        >
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="4.22" y1="4.22" x2="5.98" y2="5.98"></line>
+            <line x1="18.02" y1="18.02" x2="19.78" y2="19.78"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.98" y2="18.02"></line>
+            <line x1="18.02" y1="5.98" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-coral btn-sm js-print-btn" title="Xuất toàn bộ nội dung Portfolio sang file PDF khổ A4">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>XUẤT PDF</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mainNav"
+          aria-label="Mở menu điều hướng"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="views-stage" id="viewsStage">
+    <!-- ===================================================================
+         MÀN HÌNH 0: BÌA ALBUM — INTERACTIVE 3D VINYL SLEEVE
+         =================================================================== -->
+    <section id="hero" class="section section-hero page-view is-active" data-view="hero">
+      <div class="container hero-shell">
+        <div class="hero-masthead">
+          <div class="masthead-bar">
+            <span class="masthead-tag">ĐĨA NHẠC TRI THỨC &middot; ALBUM VNU1001 &middot; K70 13 &middot; 2026</span>
+          </div>
+          <h1 class="hero-title">
+            DIGITAL <span class="serif-italic">PORTFOLIO</span>
+          </h1>
+          <p class="hero-subtitle">
+            NHẬP MÔN CÔNG NGHỆ SỐ &amp; ỨNG DỤNG TRÍ TUỆ NHÂN TẠO &middot; VNU-USSH
+          </p>
+        </div>
+
+        <!-- Sân khấu Đĩa Than Vinyl 3D -->
+        <div class="vinyl-stage" id="vinylStage" data-playing="false">
+          <div class="vinyl-turntable-wrap">
+            <!-- Vỏ bìa Album 3D (nghiêng theo chuột) + Đĩa Vinyl 3D nhô ra bên phải -->
+            <div class="album-unit" id="albumUnit">
+              <!-- Đĩa than Vinyl 3D đen bóng có vân rãnh phản sáng -->
+              <div class="vinyl-disc-slot" id="vinylDiscSlot" aria-hidden="true">
+                <div class="vinyl-disc" id="vinylDisc">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-sheen"></div>
+                  <div class="vinyl-label">
+                    <span class="vinyl-label-ring"></span>
+                    <span class="vinyl-label-top">VNU1001 &middot; SIDE A</span>
+                    <span class="vinyl-label-letter">C</span>
+                    <span class="vinyl-label-bottom">33&#8531; RPM &middot; 2026</span>
+                    <span class="vinyl-spindle"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kim đọc đĩa (Tonearm) hạ xuống khi bấm Phát Album -->
+              <div class="tonearm-assembly" id="tonearmAssembly" aria-hidden="true">
+                <div class="tonearm-base">
+                  <div class="tonearm-pivot"></div>
+                </div>
+                <div class="tonearm-rod">
+                  <div class="tonearm-headshell"></div>
+                </div>
+              </div>
+
+              <!-- Vỏ bìa Album 3D -->
+              <div class="album-sleeve" id="albumSleeve" role="button" tabindex="0" aria-label="Bìa Album Digital Portfolio — Bấm để phát album">
+                <div class="sleeve-spine"></div>
+                <div class="sleeve-front">
+                  <div class="sleeve-glare" id="sleeveGlare"></div>
+                  <div class="sleeve-top-row">
+                    <span class="sleeve-catalog">CAT. NO. VNU1001-A</span>
+                    <span class="sleeve-badge">SIDE A &middot; 6 TRACKS</span>
+                  </div>
+
+                  <div class="sleeve-artwork">
+                    <div class="sleeve-art-ring sleeve-art-ring-1"></div>
+                    <div class="sleeve-art-ring sleeve-art-ring-2"></div>
+                    <div class="sleeve-avatar-wrap">
+                      <img
+                        src="./assets/images/avatar.jpg?v=2"
+                        alt="Ảnh bìa album Nguyễn Thị Chúc"
+                        class="sleeve-avatar-img"
+                        decoding="async"
+                      />
+                    </div>
+                    <span class="sleeve-edition-stamp">LIMITED EDITION &middot; 2026</span>
+                  </div>
+
+                  <div class="sleeve-footer">
+                    <div class="sleeve-artist">NGUYỄN THỊ CHÚC</div>
+                    <div class="sleeve-meta">MSV 25031436 &middot; K70 QLTT.B &middot; VNU-USSH</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thanh điều khiển phát Album -->
+            <div class="album-controls">
+              <button type="button" class="btn-play-album" id="playAlbumBtn" aria-expanded="false">
+                <span class="play-btn-icon" aria-hidden="true">&#9654;</span>
+                <span class="play-btn-label" id="playAlbumLabel">PHÁT ALBUM</span>
+              </button>
+              <div class="album-status-bar" id="albumStatusBar" aria-live="polite">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="album-status-text" id="albumStatusText">Sẵn sàng phát &middot; VNU1001 · Side A (6 Tracks)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Thẻ điều hướng bung ra cân đối khi bấm PHÁT ALBUM -->
+          <div class="album-nav-cards" id="albumNavCards" aria-hidden="true">
+            <button
+              type="button"
+              class="album-card album-card-coral"
+              data-target-view="gioi-thieu"
+              data-card-badge="01 · HỒ SƠ SINH VIÊN"
+              data-card-title="NGUYỄN THỊ CHÚC"
+              data-card-sub="BOOKLET HỒ SƠ · K70 QLTT.B · MSV 25031436"
+              tabindex="-1"
+            >
+              <span class="album-card-index">01 &middot; LINER NOTES</span>
+              <h2 class="album-card-title">01 &middot; HỒ SƠ SINH VIÊN</h2>
+              <p class="album-card-desc">Booklet thông tin cá nhân, mục tiêu học phần, 9 công cụ số và thẻ bìa đĩa 3D xoay 360&deg;.</p>
+              <span class="album-card-cta">MỞ BOOKLET &rarr;</span>
+            </button>
+
+            <button
+              type="button"
+              class="album-card album-card-honey"
+              data-target-view="du-an"
+              data-card-badge="02 · 06 BÀI TẬP DỰ ÁN"
+              data-card-title="TRACKLIST 01 – 06"
+              data-card-sub="4 TAB CHI TIẾT · 6 MINI-LAB · PDF TOÀN VĂN"
+              tabindex="-1"
+            >
+              <span class="album-card-index">02 &middot; TRACKLIST</span>
+              <h2 class="album-card-title">02 &middot; 06 BÀI TẬP DỰ ÁN</h2>
+              <p class="album-card-desc">6 Track thực hành từ Mục 1.4 đến 6.4, kèm 6 Mini-Lab tương tác và kho lưu trữ Google Drive.</p>
+              <span class="album-card-cta">NGHE 06 TRACK &rarr;</span>
+            </button>
+
+            <button
+              type="button"
+              class="album-card album-card-violet"
+              data-target-view="tong-ket"
+              data-card-badge="03 · NHẬT KÝ TỔNG KẾT"
+              data-card-title="OUTRO · TỔNG KẾT"
+              data-card-sub="BIỂU ĐỒ RADAR · KHỐI 3D · HÀNH TRÌNH ALBUM"
+              tabindex="-1"
+            >
+              <span class="album-card-index">03 &middot; OUTRO</span>
+              <h2 class="album-card-title">03 &middot; NHẬT KÝ TỔNG KẾT</h2>
+              <p class="album-card-desc">Trải nghiệm học tập, biểu đồ Radar 6 năng lực số, khối tri thức 3D xoay kéo và hành trình 6 bài.</p>
+              <span class="album-card-cta">XEM TỔNG KẾT &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MÀN HÌNH 1: TRANG 01 — BOOKLET HỒ SƠ SINH VIÊN (LINER NOTES)
+         =================================================================== -->
+    <section id="gioi-thieu" class="section section-about page-view" data-view="gioi-thieu">
+      <div class="container">
+        <div class="print-banner" aria-hidden="true">
+          <span>ĐĨA NHẠC TRI THỨC &middot; DIGITAL PORTFOLIO &middot; VNU1001 K70 13</span>
+          <span>VNU-USSH &middot; K70 QLTT.B &middot; 2026</span>
+        </div>
+
+        <div class="booklet-shell">
+          <div class="booklet-grid">
+            <!-- CỘT TRÁI: LINER NOTES & HỒ SƠ SINH VIÊN -->
+            <div class="booklet-left">
+              <div class="about-top-badges">
+                <span class="section-eyebrow">01 / BOOKLET HỒ SƠ SINH VIÊN</span>
+                <span class="integrity-badge" title="Cam kết liêm chính học thuật và minh bạch sử dụng AI">
+                  <span class="integrity-check" aria-hidden="true">&#10003;</span>
+                  <span>Liêm chính học thuật &middot; Khai báo AI minh bạch</span>
+                </span>
+              </div>
+
+              <h2 class="section-title">
+                HỒ SƠ SINH VIÊN: <span class="serif-italic">NGUYỄN THỊ CHÚC</span>
+              </h2>
+
+              <!-- Thông tin học thuật -->
+              <dl class="student-meta">
+                <div class="meta-item">
+                  <dt>MÃ SINH VIÊN</dt>
+                  <dd><span class="mono-pill">25031436</span></dd>
+                </div>
+                <div class="meta-item">
+                  <dt>MÃ HỌC PHẦN</dt>
+                  <dd><span class="mono-pill mono-pill-accent">VNU1001 K70 13</span></dd>
+                </div>
+                <div class="meta-item">
+                  <dt>LỚP &amp; NGÀNH HỌC</dt>
+                  <dd>K70 QLTT.B &middot; Ngành Quản lý thông tin</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>HỌC PHẦN</dt>
+                  <dd>Nhập môn Công nghệ số &amp; Ứng dụng AI</dd>
+                </div>
+                <div class="meta-item meta-item-wide">
+                  <dt>ĐƠN VỊ ĐÀO TẠO</dt>
+                  <dd>Trường Đại học Khoa học Xã hội và Nhân văn — Đại học Quốc gia Hà Nội</dd>
+                </div>
+              </dl>
+
+              <!-- Lĩnh vực quan tâm & Sở thích cá nhân -->
+              <div class="tag-groups">
+                <div class="tag-group">
+                  <span class="tag-group-label" id="tagLabelInterest">LĨNH VỰC QUAN TÂM</span>
+                  <ul class="hobby-tags" aria-labelledby="tagLabelInterest">
+                    <li class="tag-violet">Công nghệ</li>
+                    <li class="tag-coral">Trí tuệ nhân tạo</li>
+                  </ul>
+                </div>
+                <div class="tag-group">
+                  <span class="tag-group-label" id="tagLabelHobby">SỞ THÍCH CÁ NHÂN</span>
+                  <ul class="hobby-tags" aria-labelledby="tagLabelHobby">
+                    <li class="tag-honey">Đọc sách</li>
+                    <li class="tag-coral-soft">Nghe nhạc</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 2 Khung Mục tiêu -->
+              <div class="goals-grid">
+                <article class="goal-card reveal-item">
+                  <div class="goal-head">
+                    <span class="goal-index">01</span>
+                    <h3>MỤC TIÊU &amp; ĐỊNH HƯỚNG</h3>
+                  </div>
+                  <p>
+                    Tìm hiểu, khám phá và làm chủ các <mark class="hl hl-violet">ứng dụng công nghệ số cùng trí tuệ nhân tạo</mark> để phục vụ hiệu quả cho học tập và chuyên ngành <mark class="hl hl-honey">Quản lý thông tin</mark>, đồng thời luôn sử dụng AI một cách <mark class="hl hl-coral">chủ động, chọn lọc và có trách nhiệm</mark>.
+                  </p>
+                </article>
+
+                <article class="goal-card reveal-item">
+                  <div class="goal-head">
+                    <span class="goal-index goal-index-coral">02</span>
+                    <h3>MỤC TIÊU CỦA PORTFOLIO</h3>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Thể hiện hệ thống năng lực công nghệ số bậc đại học thông qua 6 bài thực hành chuẩn hóa.</li>
+                    <li>Lưu trữ tập trung, khoa học các sản phẩm học tập cá nhân nhằm thuận tiện tra cứu, chia sẻ trực tuyến và xuất bản PDF nộp bài.</li>
+                  </ul>
+                </article>
+              </div>
+
+              <!-- 9 Công cụ công nghệ số & AI đã sử dụng -->
+              <div class="tools-stack-card reveal-item">
+                <div class="tools-stack-head">
+                  <span class="tools-stack-dot" aria-hidden="true"></span>
+                  <h3>CÔNG CỤ CÔNG NGHỆ SỐ &amp; TRÍ TUỆ NHÂN TẠO ĐÃ SỬ DỤNG</h3>
+                </div>
+                <ul class="tools-pill-list" aria-label="Danh sách 9 công cụ công nghệ số và trí tuệ nhân tạo đã sử dụng">
+                  <li class="tool-pill tool-tone-violet">Windows File Explorer</li>
+                  <li class="tool-pill tool-tone-coral">Google Scholar</li>
+                  <li class="tool-pill tool-tone-honey">ChatGPT</li>
+                  <li class="tool-pill tool-tone-violet">Google Gemini</li>
+                  <li class="tool-pill tool-tone-coral">Canva AI</li>
+                  <li class="tool-pill tool-tone-honey">Google Workspace (Docs &middot; Meet &middot; Drive)</li>
+                  <li class="tool-pill tool-tone-violet">Trello</li>
+                  <li class="tool-pill tool-tone-coral">GitHub Pages</li>
+                  <li class="tool-pill tool-tone-honey">Anti Gravity</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI: THẺ ẢNH ĐẠI DIỆN DẠNG BÌA ĐĨA 3D XOAY TỰ DO 360° -->
+            <div class="booklet-right">
+              <div class="sleeve-card-stage">
+                <div class="sleeve-card-caption-top print-hide">
+                  <span class="mono-tag">SLEEVE CARD &middot; 360&deg; 3D</span>
+                  <span class="sleeve-card-tip">Kéo giữ để xoay 360&deg; &middot; Bấm đơn để lật 180&deg;</span>
+                </div>
+
+                <figure
+                  class="avatar-sleeve-3d"
+                  id="avatarSleeve3d"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  aria-label="Thẻ bìa đĩa 3D Nguyễn Thị Chúc — Kéo giữ để xoay 360 độ hoặc bấm để lật mặt sau"
+                  title="Kéo xoay 3D 360° hoặc bấm để lật mặt sau"
+                >
+                  <div class="sleeve-3d-flipper" id="sleeve3dFlipper">
+                    <!-- 4 cạnh 3D tạo độ dày hộp đĩa thật -->
+                    <span class="sleeve-edge sleeve-edge-left" aria-hidden="true"></span>
+                    <span class="sleeve-edge sleeve-edge-right" aria-hidden="true"></span>
+                    <span class="sleeve-edge sleeve-edge-top" aria-hidden="true"></span>
+                    <span class="sleeve-edge sleeve-edge-bottom" aria-hidden="true"></span>
+
+                    <!-- MẶT TRƯỚC: Bìa đĩa chân dung sinh viên -->
+                    <div class="sleeve-face sleeve-face-front">
+                      <div class="sleeve-face-topbar">
+                        <span>VNU1001 &middot; SIDE A</span>
+                        <span>HI-FI STEREO</span>
+                      </div>
+
+                      <div class="avatar-frame">
+                        <img
+                          src="./assets/images/avatar.jpg?v=2"
+                          alt="Ảnh chân dung sinh viên Nguyễn Thị Chúc"
+                          class="avatar-img"
+                          decoding="async"
+                        />
+                        <div class="avatar-placeholder">
+                          <span class="placeholder-title">NGUYỄN THỊ CHÚC</span>
+                          <span class="placeholder-hint"><code>assets/images/avatar.jpg</code></span>
+                        </div>
+                      </div>
+
+                      <figcaption class="sleeve-face-caption">
+                        <span class="sleeve-caption-name">Nguyễn Thị Chúc</span>
+                        <span class="sleeve-caption-meta">K70 QLTT.B &middot; MSV 25031436</span>
+                      </figcaption>
+
+                      <span class="sleeve-gold-sticker" aria-hidden="true">
+                        <span>VNU-USSH</span>
+                        <strong>2026</strong>
+                      </span>
+                    </div>
+
+                    <!-- MẶT SAU: Thẻ sinh viên kiểu Liner Notes bìa sau đĩa nhạc -->
+                    <div class="sleeve-face sleeve-face-back">
+                      <div class="sleeve-back-paper">
+                        <div class="sleeve-back-header">
+                          <span class="sleeve-back-tag">SIDE B &middot; STUDENT ID CARD</span>
+                          <span class="sleeve-back-rpm">33&#8531; RPM</span>
+                        </div>
+                        <div class="sleeve-back-divider" aria-hidden="true"></div>
+
+                        <dl class="sleeve-back-info">
+                          <div class="sback-row">
+                            <dt>Họ và tên</dt>
+                            <dd class="sback-name">Nguyễn Thị Chúc</dd>
+                          </div>
+                          <div class="sback-row">
+                            <dt>Mã sinh viên</dt>
+                            <dd><span class="mono-pill">25031436</span></dd>
+                          </div>
+                          <div class="sback-row">
+                            <dt>Lớp &amp; Ngành</dt>
+                            <dd>K70 QLTT.B &middot; Quản lý thông tin</dd>
+                          </div>
+                          <div class="sback-row">
+                            <dt>Học phần</dt>
+                            <dd>VNU1001 K70 13</dd>
+                          </div>
+                        </dl>
+
+                        <p class="sleeve-back-school">
+                          Trường Đại học Khoa học Xã hội và Nhân văn — Đại học Quốc gia Hà Nội
+                        </p>
+
+                        <div class="sleeve-back-footer" aria-hidden="true">
+                          <span>PRODUCED BY NGUYỄN THỊ CHÚC</span>
+                          <span>&#9835; 2026</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+
+                <button type="button" class="btn btn-outline btn-sm sleeve-quick-flip-btn print-hide" id="sleeveQuickFlipBtn">
+                  &#8635; Lật nhanh 180&deg;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MÀN HÌNH 2: TRANG 02 — TRACKLIST · 06 BÀI TẬP THÀNH PHẦN
+         =================================================================== -->
+    <section id="du-an" class="section section-projects page-view" data-view="du-an">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <div class="section-eyebrow">02 / TRACKLIST &middot; SIDE A</div>
+          <h2 class="section-title">
+            06 BÀI TẬP <span class="serif-italic">THÀNH PHẦN</span>
+          </h2>
+          <p class="section-desc">
+            Tổng hợp 6 hồ sơ thực hành học phần <strong>VNU1001 K70 13</strong> về quản lý tệp tin, tìm kiếm học thuật, kỹ thuật viết Prompt, hợp tác số, AI tạo sinh và sử dụng AI có trách nhiệm.
+          </p>
+          <p class="section-desc-hint print-hide">
+            Nhấn <strong>&#9654; MỞ BÀI 1 &ndash; &#9654; MỞ BÀI 6</strong> để khám phá cửa sổ <strong>4 tab tương tác</strong> (Mục tiêu &amp; Bài học &middot; Nội dung chi tiết &middot; Thực hành tương tác &middot; Xem PDF toàn văn).
+          </p>
+        </div>
+
+        <!-- Điểm neo theo dõi trạng thái sticky -->
+        <div class="drive-bookmark-sentinel" id="driveBookmarkSentinel" aria-hidden="true"></div>
+
+        <!-- Thanh Bookmark Google Drive dính theo khi cuộn Trang 02 (ẩn khi mở modal & khi in) -->
+        <div class="drive-sticky-bookmark print-hide" id="driveStickyBookmark">
+          <div class="drive-bookmark-copy">
+            <span class="drive-bookmark-kicker">BOOKMARK &middot; KHO LƯU TRỮ GOOGLE DRIVE</span>
+            <p class="drive-bookmark-text">
+              Toàn bộ 06 tệp báo cáo PDF hoàn chỉnh (<code>BAI1.pdf</code> &rarr; <code>BAI6.pdf</code>) được lưu trữ tập trung và đồng bộ để thầy cô thuận tiện tải hoặc kiểm tra nhanh.
+            </p>
+          </div>
+          <a
+            href="https://drive.google.com/drive/folders/18KSprxq0M0bBLtFhmKkIKilT1HbdqqT0?usp=sharing"
+            target="_blank"
+            rel="noopener"
+            class="drive-bookmark-btn"
+          >
+            <span>&#128193; XEM ĐẦY ĐỦ FILE PDF 06 BÀI TẠI GOOGLE DRIVE</span>
+          </a>
+        </div>
+
+        <!-- Lưới 6 Track trong Album -->
+        <div class="tracklist-grid">
+          <!-- TRACK 01 -->
+          <article class="project-card track-card track-tone-coral reveal-item" data-project-index="0">
+            <div class="project-card-summary">
+              <div class="track-card-top">
+                <div class="track-vinyl-wrap" aria-hidden="true">
+                  <span class="mini-vinyl mini-vinyl-coral"><span class="mini-vinyl-core">01</span></span>
+                </div>
+                <div class="track-meta-head">
+                  <span class="project-code">TRACK 01 &middot; BÀI 1</span>
+                  <span class="project-section-tag">MỤC 1.4</span>
+                </div>
+                <span class="track-duration">01:40</span>
+              </div>
+              <div class="track-divider" aria-hidden="true"></div>
+              <h3 class="project-title">THAO TÁC CƠ BẢN VỚI TỆP TIN VÀ THƯ MỤC</h3>
+              <p class="project-excerpt">
+                Cấu trúc thư mục tối ưu, quy tắc đặt tên tệp khoa học và ảnh chụp minh họa thực tế.
+              </p>
+              <div class="card-file-meta">
+                <span class="file-type-chip">PDF</span>
+                <span class="card-file-name">BAI1.pdf &middot; 2.92 MB</span>
+              </div>
+              <button type="button" class="card-open-btn" data-open-modal="0">
+                <span>&#9654; MỞ BÀI 1</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <div class="project-details">
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">1</span> MỤC TIÊU BÀI TẬP</h4>
+                <p class="detail-text">Rèn luyện thành thạo các kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin, thư mục trên hệ điều hành Windows.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">2</span> TÓM TẮT QUÁ TRÌNH THỰC HIỆN</h4>
+                <p class="detail-text">Em đã thực hành đầy đủ 12 bước trên Windows File Explorer (ổ D:): tạo thư mục <code>ThucHanh_NguyenThiChuc</code>, tạo và đổi tên tệp <code>GhiChu.txt</code> thành <code>GhiChuQuanTrong.txt</code>, tạo thư mục con <code>TaiLieu</code>, sao chép và di chuyển tệp <code>DiChuyen.txt</code>, thử nghiệm xóa vào Thùng rác, xóa vĩnh viễn (<code>Shift + Delete</code>) và khôi phục tệp từ Recycle Bin, kèm ảnh chụp minh chứng từng bước.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">3</span> KHU VỰC ĐÍNH KÈM SẢN PHẨM (BAI1.PDF)</h4>
+                <div class="assignment-file-list">
+                  <div class="assignment-file-item">
+                    <div class="file-item-info">
+                      <span class="file-type-chip">PDF</span>
+                      <div class="file-item-text">
+                        <strong class="file-item-name">BAI1.pdf</strong>
+                        <span class="file-item-sub">Tài liệu PDF &middot; 2.92 MB &middot; <code>assets/assignments/BAI1/BAI1.pdf</code></span>
+                      </div>
+                    </div>
+                    <div class="file-item-actions">
+                      <button type="button" class="attach-btn attach-preview-primary" data-focus-preview="true">Xem trực tiếp</button>
+                      <a href="assets/assignments/BAI1/BAI1.pdf" target="_blank" rel="noopener" class="attach-btn attach-open">Mở tab mới</a>
+                      <a href="assets/assignments/BAI1/BAI1.pdf" download="BAI1.pdf" class="attach-btn attach-download">Tải xuống PDF</a>
+                    </div>
+                  </div>
+                  <div class="inline-pdf-preview">
+                    <div class="inline-preview-bar">
+                      <span class="inline-preview-title">Trình xem trực tiếp: BAI1.pdf</span>
+                      <button type="button" class="inline-preview-close" data-toggle-preview="true">Thu gọn</button>
+                    </div>
+                    <iframe class="inline-preview-frame" data-pdf-src="assets/assignments/BAI1/BAI1.pdf" title="Xem trực tiếp BAI1.pdf" loading="lazy"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 02 -->
+          <article class="project-card track-card track-tone-honey reveal-item" data-project-index="1">
+            <div class="project-card-summary">
+              <div class="track-card-top">
+                <div class="track-vinyl-wrap" aria-hidden="true">
+                  <span class="mini-vinyl mini-vinyl-honey"><span class="mini-vinyl-core">02</span></span>
+                </div>
+                <div class="track-meta-head">
+                  <span class="project-code">TRACK 02 &middot; BÀI 2</span>
+                  <span class="project-section-tag">MỤC 2.4</span>
+                </div>
+                <span class="track-duration">02:40</span>
+              </div>
+              <div class="track-divider" aria-hidden="true"></div>
+              <h3 class="project-title">TÌM KIẾM VÀ ĐÁNH GIÁ THÔNG TIN HỌC THUẬT</h3>
+              <p class="project-excerpt">
+                Kết quả tìm kiếm toán tử nâng cao và bảng đánh giá độ tin cậy của các nguồn thông tin học thuật.
+              </p>
+              <div class="card-file-meta">
+                <span class="file-type-chip">PDF</span>
+                <span class="card-file-name">BAI2.pdf &middot; 104.7 KB</span>
+              </div>
+              <button type="button" class="card-open-btn" data-open-modal="1">
+                <span>&#9654; MỞ BÀI 2</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <div class="project-details">
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">1</span> MỤC TIÊU BÀI TẬP</h4>
+                <p class="detail-text">Thành thạo tìm kiếm tài liệu học thuật bằng từ khóa và toán tử nâng cao, đánh giá độ tin cậy nguồn tin và trích dẫn chuẩn Harvard.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">2</span> TÓM TẮT QUÁ TRÌNH THỰC HIỆN</h4>
+                <p class="detail-text">Chọn chủ đề ứng dụng phương pháp ghi chú mạng lưới Zettelkasten cho sinh viên ngành Quản lý thông tin, khai thác tài liệu giai đoạn 2020–2026 trên Google Scholar, ACM Digital Library, ASEE, SSRN và ResearchGate. Em đã tổng hợp, chấm điểm xếp hạng độ tin cậy 11 nguồn tin tiêu biểu (7.5–9.5/10), phân tích ưu – nhược điểm theo 3 nhóm tin cậy và lập danh mục tài liệu tham khảo chuẩn Harvard.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">3</span> KHU VỰC ĐÍNH KÈM SẢN PHẨM (BAI2.PDF)</h4>
+                <div class="assignment-file-list">
+                  <div class="assignment-file-item">
+                    <div class="file-item-info">
+                      <span class="file-type-chip">PDF</span>
+                      <div class="file-item-text">
+                        <strong class="file-item-name">BAI2.pdf</strong>
+                        <span class="file-item-sub">Tài liệu PDF &middot; 104.7 KB &middot; <code>assets/assignments/BAI2/BAI2.pdf</code></span>
+                      </div>
+                    </div>
+                    <div class="file-item-actions">
+                      <button type="button" class="attach-btn attach-preview-primary" data-focus-preview="true">Xem trực tiếp</button>
+                      <a href="assets/assignments/BAI2/BAI2.pdf" target="_blank" rel="noopener" class="attach-btn attach-open">Mở tab mới</a>
+                      <a href="assets/assignments/BAI2/BAI2.pdf" download="BAI2.pdf" class="attach-btn attach-download">Tải xuống PDF</a>
+                    </div>
+                  </div>
+                  <div class="inline-pdf-preview">
+                    <div class="inline-preview-bar">
+                      <span class="inline-preview-title">Trình xem trực tiếp: BAI2.pdf</span>
+                      <button type="button" class="inline-preview-close" data-toggle-preview="true">Thu gọn</button>
+                    </div>
+                    <iframe class="inline-preview-frame" data-pdf-src="assets/assignments/BAI2/BAI2.pdf" title="Xem trực tiếp BAI2.pdf" loading="lazy"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 03 -->
+          <article class="project-card track-card track-tone-violet reveal-item" data-project-index="2">
+            <div class="project-card-summary">
+              <div class="track-card-top">
+                <div class="track-vinyl-wrap" aria-hidden="true">
+                  <span class="mini-vinyl mini-vinyl-violet"><span class="mini-vinyl-core">03</span></span>
+                </div>
+                <div class="track-meta-head">
+                  <span class="project-code">TRACK 03 &middot; BÀI 3</span>
+                  <span class="project-section-tag">MỤC 3.4</span>
+                </div>
+                <span class="track-duration">03:40</span>
+              </div>
+              <div class="track-divider" aria-hidden="true"></div>
+              <h3 class="project-title">VIẾT PROMPT HIỆU QUẢ CHO CÁC TÁC VỤ HỌC TẬP</h3>
+              <p class="project-excerpt">
+                Phân tích, so sánh Prompt ban đầu với Prompt cải tiến và đánh giá chất lượng kết quả AI.
+              </p>
+              <div class="card-file-meta">
+                <span class="file-type-chip">PDF</span>
+                <span class="card-file-name">BAI3.pdf &middot; 364.2 KB</span>
+              </div>
+              <button type="button" class="card-open-btn" data-open-modal="2">
+                <span>&#9654; MỞ BÀI 3</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <div class="project-details">
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">1</span> MỤC TIÊU BÀI TẬP</h4>
+                <p class="detail-text">Thực hành xây dựng, tinh chỉnh Prompt qua nhiều cấp độ và đúc kết bộ nguyên tắc viết Prompt hiệu quả cho học tập đại học.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">2</span> TÓM TẮT QUÁ TRÌNH THỰC HIỆN</h4>
+                <p class="detail-text">Thực nghiệm 3 tác vụ trên ChatGPT qua 3 phiên bản (Cơ bản &rarr; Cải tiến &rarr; Nâng cao): tóm tắt bài báo <em>The AI Zettelkasten</em> dạng bảng dưới 350 từ, giải thích khái niệm LLM bằng phép ẩn dụ Few-shot, và thiết kế đề ôn tập môn Chủ nghĩa xã hội khoa học có phương án nhiễu kèm đáp án phân tích. Từ đó, em lý giải hiệu quả của Role Prompting, Chain-of-Thought, Few-shot, Output Constraints và tổng hợp 5 nguyên tắc viết Prompt cốt lõi.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">3</span> KHU VỰC ĐÍNH KÈM SẢN PHẨM (BAI3.PDF)</h4>
+                <div class="assignment-file-list">
+                  <div class="assignment-file-item">
+                    <div class="file-item-info">
+                      <span class="file-type-chip">PDF</span>
+                      <div class="file-item-text">
+                        <strong class="file-item-name">BAI3.pdf</strong>
+                        <span class="file-item-sub">Tài liệu PDF &middot; 364.2 KB &middot; <code>assets/assignments/BAI3/BAI3.pdf</code></span>
+                      </div>
+                    </div>
+                    <div class="file-item-actions">
+                      <button type="button" class="attach-btn attach-preview-primary" data-focus-preview="true">Xem trực tiếp</button>
+                      <a href="assets/assignments/BAI3/BAI3.pdf" target="_blank" rel="noopener" class="attach-btn attach-open">Mở tab mới</a>
+                      <a href="assets/assignments/BAI3/BAI3.pdf" download="BAI3.pdf" class="attach-btn attach-download">Tải xuống PDF</a>
+                    </div>
+                  </div>
+                  <div class="inline-pdf-preview">
+                    <div class="inline-preview-bar">
+                      <span class="inline-preview-title">Trình xem trực tiếp: BAI3.pdf</span>
+                      <button type="button" class="inline-preview-close" data-toggle-preview="true">Thu gọn</button>
+                    </div>
+                    <iframe class="inline-preview-frame" data-pdf-src="assets/assignments/BAI3/BAI3.pdf" title="Xem trực tiếp BAI3.pdf" loading="lazy"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 04 -->
+          <article class="project-card track-card track-tone-coral reveal-item" data-project-index="3">
+            <div class="project-card-summary">
+              <div class="track-card-top">
+                <div class="track-vinyl-wrap" aria-hidden="true">
+                  <span class="mini-vinyl mini-vinyl-coral"><span class="mini-vinyl-core">04</span></span>
+                </div>
+                <div class="track-meta-head">
+                  <span class="project-code">TRACK 04 &middot; BÀI 4</span>
+                  <span class="project-section-tag">MỤC 4.4</span>
+                </div>
+                <span class="track-duration">04:40</span>
+              </div>
+              <div class="track-divider" aria-hidden="true"></div>
+              <h3 class="project-title">SỬ DỤNG CÔNG CỤ HỢP TÁC TRỰC TUYẾN CHO DỰ ÁN NHÓM</h3>
+              <p class="project-excerpt">
+                Minh chứng nền tảng quản lý dự án nhóm, quy trình phân công nhiệm vụ và đồng biên tập trực tuyến.
+              </p>
+              <div class="card-file-meta">
+                <span class="file-type-chip">PDF</span>
+                <span class="card-file-name">BAI4.pdf &middot; 455.2 KB</span>
+              </div>
+              <button type="button" class="card-open-btn" data-open-modal="3">
+                <span>&#9654; MỞ BÀI 4</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <div class="project-details">
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">1</span> MỤC TIÊU BÀI TẬP</h4>
+                <p class="detail-text">Vận dụng đồng bộ các công cụ hợp tác trực tuyến để soạn thảo, họp nhóm và tổ chức lưu trữ tài liệu khoa học cho dự án nhóm.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">2</span> TÓM TẮT QUÁ TRÌNH THỰC HIỆN</h4>
+                <p class="detail-text">Với chủ đề <em>&ldquo;Thiết lập và quản lý một dự án nhỏ trên Trello&rdquo;</em>, em phối hợp bộ 3 công cụ Google Workspace: soạn đề cương 5 mục và tổng hợp phản hồi qua Nhận xét (Comments) trên Google Docs; chủ trì họp nhóm, chia sẻ slide Canva trên Google Meet; tổ chức cây thư mục 4 cấp chuẩn hóa kèm phân quyền bảo mật trên Google Drive, đồng thời phân tích thách thức và giải pháp tối ưu hiệu suất làm việc nhóm.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">3</span> KHU VỰC ĐÍNH KÈM SẢN PHẨM (BAI4.PDF)</h4>
+                <div class="assignment-file-list">
+                  <div class="assignment-file-item">
+                    <div class="file-item-info">
+                      <span class="file-type-chip">PDF</span>
+                      <div class="file-item-text">
+                        <strong class="file-item-name">BAI4.pdf</strong>
+                        <span class="file-item-sub">Tài liệu PDF &middot; 455.2 KB &middot; <code>assets/assignments/BAI4/BAI4.pdf</code></span>
+                      </div>
+                    </div>
+                    <div class="file-item-actions">
+                      <button type="button" class="attach-btn attach-preview-primary" data-focus-preview="true">Xem trực tiếp</button>
+                      <a href="assets/assignments/BAI4/BAI4.pdf" target="_blank" rel="noopener" class="attach-btn attach-open">Mở tab mới</a>
+                      <a href="assets/assignments/BAI4/BAI4.pdf" download="BAI4.pdf" class="attach-btn attach-download">Tải xuống PDF</a>
+                    </div>
+                  </div>
+                  <div class="inline-pdf-preview">
+                    <div class="inline-preview-bar">
+                      <span class="inline-preview-title">Trình xem trực tiếp: BAI4.pdf</span>
+                      <button type="button" class="inline-preview-close" data-toggle-preview="true">Thu gọn</button>
+                    </div>
+                    <iframe class="inline-preview-frame" data-pdf-src="assets/assignments/BAI4/BAI4.pdf" title="Xem trực tiếp BAI4.pdf" loading="lazy"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 05 -->
+          <article class="project-card track-card track-tone-honey reveal-item" data-project-index="4">
+            <div class="project-card-summary">
+              <div class="track-card-top">
+                <div class="track-vinyl-wrap" aria-hidden="true">
+                  <span class="mini-vinyl mini-vinyl-honey"><span class="mini-vinyl-core">05</span></span>
+                </div>
+                <div class="track-meta-head">
+                  <span class="project-code">TRACK 05 &middot; BÀI 5</span>
+                  <span class="project-section-tag">MỤC 5.4</span>
+                </div>
+                <span class="track-duration">05:40</span>
+              </div>
+              <div class="track-divider" aria-hidden="true"></div>
+              <h3 class="project-title">SỬ DỤNG AI TẠO SINH ĐỂ HỖ TRỢ SÁNG TẠO NỘI DUNG</h3>
+              <p class="project-excerpt">
+                Trưng bày sản phẩm số đa phương tiện (hình ảnh, video hoặc bài viết) kết hợp AI tạo sinh và biên tập cá nhân.
+              </p>
+              <div class="card-file-meta">
+                <span class="file-type-chip">PDF</span>
+                <span class="card-file-name">BAI5.pdf &middot; 13.34 MB</span>
+              </div>
+              <button type="button" class="card-open-btn" data-open-modal="4">
+                <span>&#9654; MỞ BÀI 5</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <div class="project-details">
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">1</span> MỤC TIÊU BÀI TẬP</h4>
+                <p class="detail-text">Kết hợp linh hoạt nhiều công cụ AI tạo sinh với tư duy biên tập cá nhân (&gt;50% đóng góp) để tạo sản phẩm thuyết trình số hoàn chỉnh.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">2</span> TÓM TẮT QUÁ TRÌNH THỰC HIỆN</h4>
+                <p class="detail-text">Em thực hiện bộ slide <em>&ldquo;Phát triển kỹ năng mềm cho sinh viên khối ngành KHXH&amp;NV trong kỷ nguyên số&rdquo;</em> bằng cách dùng ChatGPT lập dàn ý 10 slide, Google Gemini tạo bộ ảnh vector đồng bộ và Canva AI dựng khung ban đầu. Sau đó, em trực tiếp biên tập lại khoảng 60% nội dung và bố cục (sửa lỗi font tiếng Việt, bổ sung ví dụ ngành học, tích hợp ảnh Gemini), so sánh 3 công cụ AI và phân tích vấn đề đạo đức sáng tạo số.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">3</span> KHU VỰC ĐÍNH KÈM SẢN PHẨM (BAI5.PDF)</h4>
+                <div class="assignment-file-list">
+                  <div class="assignment-file-item">
+                    <div class="file-item-info">
+                      <span class="file-type-chip">PDF</span>
+                      <div class="file-item-text">
+                        <strong class="file-item-name">BAI5.pdf</strong>
+                        <span class="file-item-sub">Tài liệu &amp; Sản phẩm PDF &middot; 13.34 MB &middot; <code>assets/assignments/BAI5/BAI5.pdf</code></span>
+                      </div>
+                    </div>
+                    <div class="file-item-actions">
+                      <button type="button" class="attach-btn attach-preview-primary" data-focus-preview="true">Xem trực tiếp</button>
+                      <a href="assets/assignments/BAI5/BAI5.pdf" target="_blank" rel="noopener" class="attach-btn attach-open">Mở tab mới</a>
+                      <a href="assets/assignments/BAI5/BAI5.pdf" download="BAI5.pdf" class="attach-btn attach-download">Tải xuống PDF</a>
+                    </div>
+                  </div>
+                  <p class="pdf-size-hint print-hide">
+                    Lưu ý: Tệp <strong>BAI5.pdf</strong> có dung lượng lớn (13.34 MB), thầy cô nên bấm <strong>&ldquo;Mở tab mới&rdquo;</strong> để xem nhanh và mượt hơn.
+                  </p>
+                  <div class="inline-pdf-preview">
+                    <div class="inline-preview-bar">
+                      <span class="inline-preview-title">Trình xem trực tiếp: BAI5.pdf</span>
+                      <button type="button" class="inline-preview-close" data-toggle-preview="true">Thu gọn</button>
+                    </div>
+                    <iframe class="inline-preview-frame" data-pdf-src="assets/assignments/BAI5/BAI5.pdf" title="Xem trực tiếp BAI5.pdf" loading="lazy"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 06 -->
+          <article class="project-card track-card track-tone-violet reveal-item" data-project-index="5">
+            <div class="project-card-summary">
+              <div class="track-card-top">
+                <div class="track-vinyl-wrap" aria-hidden="true">
+                  <span class="mini-vinyl mini-vinyl-violet"><span class="mini-vinyl-core">06</span></span>
+                </div>
+                <div class="track-meta-head">
+                  <span class="project-code">TRACK 06 &middot; BÀI 6</span>
+                  <span class="project-section-tag">MỤC 6.4</span>
+                </div>
+                <span class="track-duration">06:40</span>
+              </div>
+              <div class="track-divider" aria-hidden="true"></div>
+              <h3 class="project-title">SỬ DỤNG AI CÓ TRÁCH NHIỆM TRONG HỌC TẬP VÀ NGHIÊN CỨU</h3>
+              <p class="project-excerpt">
+                Trình bày bộ nguyên tắc cá nhân về minh bạch, kiểm chứng thông tin, bảo mật và liêm chính học thuật khi sử dụng AI.
+              </p>
+              <div class="card-file-meta">
+                <span class="file-type-chip">PDF</span>
+                <span class="card-file-name">BAI6.pdf &middot; 287.9 KB</span>
+              </div>
+              <button type="button" class="card-open-btn" data-open-modal="5">
+                <span>&#9654; MỞ BÀI 6</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <div class="project-details">
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">1</span> MỤC TIÊU BÀI TẬP</h4>
+                <p class="detail-text">Nghiên cứu chính sách AI ở bậc đại học, thực hành khai báo minh bạch khi dùng AI và xây dựng bộ nguyên tắc sử dụng AI có trách nhiệm.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">2</span> TÓM TẮT QUÁ TRÌNH THỰC HIỆN</h4>
+                <p class="detail-text">Tìm hiểu chính sách AI của ĐHQGHN, Trường ĐH KHXH&amp;NV và Thông tư 49/2026/TT-BGDĐT; thực hành ghi nhật ký 3 Prompt kèm tuyên bố minh bạch sử dụng ChatGPT cho bài luận về ứng dụng AI tại thư viện đại học Việt Nam. Cuối cùng, em phân tích 3 vấn đề đạo đức cốt lõi (gian lận học thuật, bản quyền/ảo giác trích dẫn, tác động kỹ năng) và xây dựng 6 nguyên tắc cá nhân kèm Infographic minh họa.</p>
+              </div>
+              <div class="empty-box">
+                <h4 class="detail-heading"><span class="step-num">3</span> KHU VỰC ĐÍNH KÈM SẢN PHẨM (BAI6.PDF)</h4>
+                <div class="assignment-file-list">
+                  <div class="assignment-file-item">
+                    <div class="file-item-info">
+                      <span class="file-type-chip">PDF</span>
+                      <div class="file-item-text">
+                        <strong class="file-item-name">BAI6.pdf</strong>
+                        <span class="file-item-sub">Tài liệu PDF &middot; 287.9 KB &middot; <code>assets/assignments/BAI6/BAI6.pdf</code></span>
+                      </div>
+                    </div>
+                    <div class="file-item-actions">
+                      <button type="button" class="attach-btn attach-preview-primary" data-focus-preview="true">Xem trực tiếp</button>
+                      <a href="assets/assignments/BAI6/BAI6.pdf" target="_blank" rel="noopener" class="attach-btn attach-open">Mở tab mới</a>
+                      <a href="assets/assignments/BAI6/BAI6.pdf" download="BAI6.pdf" class="attach-btn attach-download">Tải xuống PDF</a>
+                    </div>
+                  </div>
+                  <div class="inline-pdf-preview">
+                    <div class="inline-preview-bar">
+                      <span class="inline-preview-title">Trình xem trực tiếp: BAI6.pdf</span>
+                      <button type="button" class="inline-preview-close" data-toggle-preview="true">Thu gọn</button>
+                    </div>
+                    <iframe class="inline-preview-frame" data-pdf-src="assets/assignments/BAI6/BAI6.pdf" title="Xem trực tiếp BAI6.pdf" loading="lazy"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MÀN HÌNH 3: TRANG 03 — OUTRO · NHẬT KÝ TỔNG KẾT
+         =================================================================== -->
+    <section id="tong-ket" class="section section-reflection page-view" data-view="tong-ket">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">03 / OUTRO &middot; NHẬT KÝ TỔNG KẾT</div>
+          <h2 class="section-title">
+            TỔNG KẾT <span class="serif-italic">QUÁ TRÌNH HỌC TẬP</span>
+          </h2>
+          <p class="section-desc">
+            Nhật ký tổng kết trải nghiệm thực hiện, hệ thống kiến thức – kỹ năng tích lũy và những bài học quan trọng sau học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo.
+          </p>
+        </div>
+
+        <div class="reflection-sheet">
+          <!-- 01. TRẢI NGHIỆM CÁ NHÂN -->
+          <article class="reflection-row reveal-item">
+            <div class="reflection-row-head">
+              <span class="reflection-index">01.</span>
+              <h3>TRẢI NGHIỆM CÁ NHÂN</h3>
+            </div>
+            <div class="reflection-row-body">
+              <p>
+                Hành trình hoàn thiện 6 bài thực hành và xây dựng Digital Portfolio đã giúp em chuyển từ việc sử dụng công cụ số theo thói quen sang <mark class="hl hl-violet">làm việc có hệ thống và tư duy khoa học hơn</mark>. Từ cách sắp xếp cây thư mục chuẩn mực, lọc tài liệu học thuật bằng toán tử nâng cao, tinh chỉnh câu lệnh Prompt, cho tới phối hợp nhóm trực tuyến, sáng tạo nội dung đa phương tiện bằng AI và xây dựng bộ nguyên tắc sử dụng AI có trách nhiệm, mỗi sản phẩm đều là <mark class="hl hl-honey">một bước tiến rõ rệt trong năng lực số của bản thân</mark>.
+              </p>
+            </div>
+          </article>
+
+          <!-- 02. KIẾN THỨC & KỸ NĂNG + BIỂU ĐỒ RADAR -->
+          <article class="reflection-row reveal-item">
+            <div class="reflection-row-head">
+              <span class="reflection-index">02.</span>
+              <h3>KIẾN THỨC VÀ KỸ NĂNG QUAN TRỌNG ĐÃ HỌC ĐƯỢC</h3>
+            </div>
+            <div class="reflection-row-body">
+              <p>
+                Học phần trang bị hệ thống năng lực công nghệ số nền tảng thiết yếu cho sinh viên ngành Quản lý thông tin:
+              </p>
+
+              <div class="skills-radar-layout">
+                <!-- Biểu đồ Radar 6 trục (đúng 6 mức đỉnh từ web cũ, bảng chú thích nằm riêng không đè nhãn trục) -->
+                <div class="radar-card" id="competencyRadarCard">
+                  <div class="radar-card-head">
+                    <span class="radar-card-tag">BIỂU ĐỒ NĂNG LỰC SỐ &middot; 6 TRỤC</span>
+                    <span class="radar-card-hint print-hide">Rê chuột / chạm đỉnh để xem chi tiết</span>
+                  </div>
+                  <div class="radar-svg-wrap">
+                    <svg class="radar-svg" id="competencyRadarSvg" viewBox="0 0 380 340" role="img" aria-label="Biểu đồ Radar 6 năng lực số cốt lõi từ Bài 1 đến Bài 6">
+                      <defs>
+                        <linearGradient id="radarPolyFill" x1="60" y1="50" x2="320" y2="290" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#E87A5D" stop-opacity="0.46" />
+                          <stop offset="52%" stop-color="#E5B352" stop-opacity="0.44" />
+                          <stop offset="100%" stop-color="#8B7BB8" stop-opacity="0.48" />
+                        </linearGradient>
+                        <linearGradient id="radarPolyStroke" x1="60" y1="50" x2="320" y2="290" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#E87A5D" />
+                          <stop offset="52%" stop-color="#E5B352" />
+                          <stop offset="100%" stop-color="#8B7BB8" />
+                        </linearGradient>
+                      </defs>
+
+                      <g class="radar-grid-rings">
+                        <polygon class="radar-ring" points="190,143.5 212.95,156.75 212.95,183.25 190,196.5 167.05,183.25 167.05,156.75" />
+                        <polygon class="radar-ring" points="190,117 235.9,143.5 235.9,196.5 190,223 144.1,196.5 144.1,143.5" />
+                        <polygon class="radar-ring" points="190,90.5 258.85,130.25 258.85,209.75 190,249.5 121.15,209.75 121.15,130.25" />
+                        <polygon class="radar-ring radar-ring-outer" points="190,64 281.8,117 281.8,223 190,276 98.2,223 98.2,117" />
+                      </g>
+
+                      <g class="radar-axes">
+                        <line x1="190" y1="170" x2="190" y2="64" />
+                        <line x1="190" y1="170" x2="281.8" y2="117" />
+                        <line x1="190" y1="170" x2="281.8" y2="223" />
+                        <line x1="190" y1="170" x2="190" y2="276" />
+                        <line x1="190" y1="170" x2="98.2" y2="223" />
+                        <line x1="190" y1="170" x2="98.2" y2="117" />
+                      </g>
+
+                      <g class="radar-data-group">
+                        <polygon
+                          class="radar-data-poly"
+                          points="190,89.44 272.62,122.3 281.8,223 190,276 120.23,210.28 98.2,117"
+                          fill="url(#radarPolyFill)"
+                          stroke="url(#radarPolyStroke)"
+                          stroke-width="2.5"
+                          stroke-linejoin="round"
+                        />
+
+                        <g class="radar-node" data-axis="0" data-project-index="0" data-skill="Tổ chức tệp" data-lesson="Track 01 · Bài 1 (Mục 1.4)" data-desc="Cấu trúc cây thư mục &amp; quy tắc đặt tên chuẩn hóa" tabindex="0" role="button" aria-label="Tổ chức tệp — Bài 1">
+                          <circle class="radar-hit" cx="190" cy="89.44" r="17" />
+                          <circle class="radar-halo" cx="190" cy="89.44" r="10.5" />
+                          <circle class="radar-dot" cx="190" cy="89.44" r="5.2" />
+                        </g>
+                        <g class="radar-node" data-axis="1" data-project-index="1" data-skill="Tìm kiếm học thuật" data-lesson="Track 02 · Bài 2 (Mục 2.4)" data-desc="Toán tử tìm kiếm nâng cao &amp; tiêu chí đánh giá nguồn tin" tabindex="0" role="button" aria-label="Tìm kiếm học thuật — Bài 2">
+                          <circle class="radar-hit" cx="272.62" cy="122.3" r="17" />
+                          <circle class="radar-halo" cx="272.62" cy="122.3" r="10.5" />
+                          <circle class="radar-dot" cx="272.62" cy="122.3" r="5.2" />
+                        </g>
+                        <g class="radar-node" data-axis="2" data-project-index="2" data-skill="Viết Prompt" data-lesson="Track 03 · Bài 3 (Mục 3.4)" data-desc="Cấu trúc hóa &amp; tối ưu câu lệnh Prompt cho học tập" tabindex="0" role="button" aria-label="Viết Prompt — Bài 3">
+                          <circle class="radar-hit" cx="281.8" cy="223" r="17" />
+                          <circle class="radar-halo" cx="281.8" cy="223" r="10.5" />
+                          <circle class="radar-dot" cx="281.8" cy="223" r="5.2" />
+                        </g>
+                        <g class="radar-node" data-axis="3" data-project-index="3" data-skill="Hợp tác số" data-lesson="Track 04 · Bài 4 (Mục 4.4)" data-desc="Quản lý tiến độ &amp; phối hợp trực tuyến trong dự án nhóm" tabindex="0" role="button" aria-label="Hợp tác số — Bài 4">
+                          <circle class="radar-hit" cx="190" cy="276" r="17" />
+                          <circle class="radar-halo" cx="190" cy="276" r="10.5" />
+                          <circle class="radar-dot" cx="190" cy="276" r="5.2" />
+                        </g>
+                        <g class="radar-node" data-axis="4" data-project-index="4" data-skill="AI sáng tạo" data-lesson="Track 05 · Bài 5 (Mục 5.4)" data-desc="Ứng dụng AI tạo sinh sáng tạo nội dung đa phương tiện" tabindex="0" role="button" aria-label="AI sáng tạo — Bài 5">
+                          <circle class="radar-hit" cx="120.23" cy="210.28" r="17" />
+                          <circle class="radar-halo" cx="120.23" cy="210.28" r="10.5" />
+                          <circle class="radar-dot" cx="120.23" cy="210.28" r="5.2" />
+                        </g>
+                        <g class="radar-node" data-axis="5" data-project-index="5" data-skill="Đạo đức AI" data-lesson="Track 06 · Bài 6 (Mục 6.4)" data-desc="Bộ nguyên tắc minh bạch, kiểm chứng &amp; liêm chính học thuật" tabindex="0" role="button" aria-label="Đạo đức AI — Bài 6">
+                          <circle class="radar-hit" cx="98.2" cy="117" r="17" />
+                          <circle class="radar-halo" cx="98.2" cy="117" r="10.5" />
+                          <circle class="radar-dot" cx="98.2" cy="117" r="5.2" />
+                        </g>
+                      </g>
+
+                      <g class="radar-labels">
+                        <text class="radar-axis-label" data-axis-label="0" x="190" y="45" text-anchor="middle">Tổ chức tệp</text>
+                        <text class="radar-axis-label" data-axis-label="1" x="292" y="109" text-anchor="start">Tìm kiếm</text>
+                        <text class="radar-axis-label" data-axis-label="1" x="292" y="123" text-anchor="start">học thuật</text>
+                        <text class="radar-axis-label" data-axis-label="2" x="292" y="229" text-anchor="start">Viết Prompt</text>
+                        <text class="radar-axis-label" data-axis-label="3" x="190" y="302" text-anchor="middle">Hợp tác số</text>
+                        <text class="radar-axis-label" data-axis-label="4" x="88" y="229" text-anchor="end">AI sáng tạo</text>
+                        <text class="radar-axis-label" data-axis-label="5" x="88" y="116" text-anchor="end">Đạo đức AI</text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- Bảng chú thích nằm tách biệt hoàn toàn bên dưới SVG, tuyệt đối không đè lên nhãn trục -->
+                  <div class="radar-legend-panel" id="radarTooltip" role="status" aria-live="polite">
+                    <span class="radar-tooltip-badge" id="radarTipBadge">Track 01 &middot; Bài 1 (Mục 1.4)</span>
+                    <strong class="radar-tooltip-title" id="radarTipTitle">Tổ chức tệp</strong>
+                    <span class="radar-tooltip-desc" id="radarTipDesc">Cấu trúc cây thư mục &amp; quy tắc đặt tên chuẩn hóa</span>
+                  </div>
+                </div>
+
+                <div class="skills-grid">
+                  <div class="skill-pill reveal-item" data-skill-axis="0"><strong>TỔ CHỨC TỆP KHOA HỌC</strong><span>Chuẩn hóa cây thư mục &amp; quy tắc đặt tên tệp</span></div>
+                  <div class="skill-pill reveal-item" data-skill-axis="1"><strong>TÌM KIẾM HỌC THUẬT</strong><span>Ứng dụng toán tử nâng cao &amp; thẩm định nguồn tin</span></div>
+                  <div class="skill-pill reveal-item" data-skill-axis="2"><strong>KỸ THUẬT VIẾT PROMPT</strong><span>Tối ưu cấu trúc câu lệnh cho tác vụ học tập</span></div>
+                  <div class="skill-pill reveal-item" data-skill-axis="3"><strong>HỢP TÁC TRỰC TUYẾN</strong><span>Quản lý tiến độ &amp; đồng biên tập trong nhóm số</span></div>
+                  <div class="skill-pill reveal-item" data-skill-axis="4"><strong>AI TẠO SINH SÁNG TẠO</strong><span>Kết hợp công cụ AI &amp; biên tập nội dung chuẩn xác</span></div>
+                  <div class="skill-pill reveal-item" data-skill-axis="5"><strong>ĐẠO ĐỨC &amp; TRÁCH NHIỆM AI</strong><span>Minh bạch trích dẫn, kiểm chứng &amp; bảo mật dữ liệu</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. ĐIỂM TÂM ĐẮC VÀ THÁCH THỨC GẶP PHẢI -->
+          <article class="reflection-row reveal-item">
+            <div class="reflection-row-head">
+              <span class="reflection-index">03.</span>
+              <h3>ĐIỂM TÂM ĐẮC VÀ THÁCH THỨC GẶP PHẢI</h3>
+            </div>
+            <div class="reflection-row-body">
+              <div class="reflection-split">
+                <div class="split-box split-highlight reveal-item">
+                  <h4>ĐIỂM TÂM ĐẮC NHẤT</h4>
+                  <ul class="bullet-list">
+                    <li>Tự tay định hình được một không gian lưu trữ học tập mang đậm dấu ấn cá nhân với <mark class="hl hl-honey">concept Đĩa Nhạc Tri Thức</mark>, sáng tạo và đồng nhất về thẩm mỹ.</li>
+                    <li>Trực quan hóa toàn bộ 6 bài thực hành dưới dạng tệp PDF có thể <mark class="hl hl-coral">xem trực tiếp trên đa thiết bị</mark> (máy tính, iPad, điện thoại) và xuất bản thành công thành trang web hoàn chỉnh trên GitHub Pages.</li>
+                    <li>Kết hợp tư duy thiết kế cá nhân với công cụ AI hỗ trợ lập trình để tạo nên các <mark class="hl hl-violet">hiệu ứng tương tác mượt mà</mark>, giúp hồ sơ sinh động và tăng tính thẩm mỹ.</li>
+                  </ul>
+                </div>
+                <div class="split-box split-challenge reveal-item">
+                  <h4>THÁCH THỨC &amp; CÁCH VƯỢT QUA</h4>
+                  <div class="challenge-list">
+                    <div class="challenge-block">
+                      <p class="challenge-heading">Thách thức 1: Hiển thị đa thiết bị &amp; xem PDF trực tiếp</p>
+                      <p class="challenge-line"><strong>Thách thức:</strong> Tối ưu giao diện, ảnh đại diện và tính năng xem trực tiếp file PDF, không lỗi bố cục trên đa thiết bị.</p>
+                      <p class="solution-line"><strong>Cách vượt qua:</strong> Kiểm thử trên nhiều kích thước màn hình, lưu trữ ảnh cục bộ, tích hợp trình xem PDF.js và tinh chỉnh bố cục responsive chi tiết cho từng thiết bị.</p>
+                    </div>
+                    <div class="challenge-block">
+                      <p class="challenge-heading">Thách thức 2: Cân bằng thẩm mỹ tương tác &amp; xuất bản web</p>
+                      <p class="challenge-line"><strong>Thách thức:</strong> Cân bằng giữa các hiệu ứng chuyển động sáng tạo với tính thông thoáng giao diện của một hồ sơ học thuật, đồng thời đưa toàn bộ trang web lên mạng ổn định.</p>
+                      <p class="solution-line"><strong>Cách vượt qua:</strong> Chọn lọc hiệu ứng nhẹ nhàng đồng bộ phong cách album vinyl, tự động ẩn hiệu ứng khi in PDF, chuẩn hóa đường dẫn tương đối và triển khai web hoàn chỉnh qua GitHub Pages.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- KHU VỰC 3D TƯƠNG TÁC: KHỐI ALBUM TRI THỨC 3D XOAY KÉO MƯỢT + 6 NÚT CHỌN MẶT NHANH -->
+        <section class="interactive-3d-section reveal-item print-hide" aria-label="Mô hình Khối Album Tri Thức 3D tương tác xoay kéo">
+          <div class="interactive-3d-copy">
+            <span class="interactive-3d-eyebrow">INTERACTIVE 3D &middot; 06 MẶT KỸ NĂNG ALBUM</span>
+            <h3 class="interactive-3d-title">KHỐI ALBUM TRI THỨC 3D</h3>
+            <p class="interactive-3d-desc">
+              Giữ chuột hoặc chạm kéo trực tiếp trên khối 3D để xoay soi 6 mặt năng lực số, hoặc bấm nhanh vào 6 nút Track bên dưới để xoay tới đúng mặt kỹ năng tương ứng.
+            </p>
+            <div class="cube-face-buttons" id="cubeFaceButtons" role="group" aria-label="Chọn nhanh 6 mặt kỹ năng trên khối 3D">
+              <button type="button" class="cube-face-btn is-active" data-cube-face="0">01 Tệp tin</button>
+              <button type="button" class="cube-face-btn" data-cube-face="1">02 Học thuật</button>
+              <button type="button" class="cube-face-btn" data-cube-face="2">03 Prompt AI</button>
+              <button type="button" class="cube-face-btn" data-cube-face="3">04 Hợp tác số</button>
+              <button type="button" class="cube-face-btn" data-cube-face="4">05 AI sáng tạo</button>
+              <button type="button" class="cube-face-btn" data-cube-face="5">06 Đạo đức AI</button>
+            </div>
+          </div>
+
+          <div class="interactive-3d-stage" id="cube3dStage" role="application" aria-label="Khối Album Tri Thức 3D, kéo để xoay">
+            <div class="cube-3d-viewport">
+              <div class="knowledge-cube" id="knowledgeCube">
+                <div class="cube-face cube-face-0">
+                  <span class="cube-track-tag">TRACK 01 &middot; MỤC 1.4</span>
+                  <strong class="cube-face-heading">TỔ CHỨC TỆP TIN</strong>
+                  <p class="cube-face-text">12 bước Windows File Explorer &middot; Quy tắc đặt tên chuẩn &middot; Copy / Cut / Restore</p>
+                </div>
+                <div class="cube-face cube-face-1">
+                  <span class="cube-track-tag">TRACK 02 &middot; MỤC 2.4</span>
+                  <strong class="cube-face-heading">TÌM KIẾM HỌC THUẬT</strong>
+                  <p class="cube-face-text">Toán tử Boolean &middot; 11 nguồn Zettelkasten (7.5–9.5/10) &middot; Trích dẫn Harvard</p>
+                </div>
+                <div class="cube-face cube-face-2">
+                  <span class="cube-track-tag">TRACK 03 &middot; MỤC 3.4</span>
+                  <strong class="cube-face-heading">VIẾT PROMPT AI</strong>
+                  <p class="cube-face-text">Role Prompting &middot; Chain-of-Thought &middot; Few-shot &middot; 5 nguyên tắc cốt lõi</p>
+                </div>
+                <div class="cube-face cube-face-3">
+                  <span class="cube-track-tag">TRACK 04 &middot; MỤC 4.4</span>
+                  <strong class="cube-face-heading">HỢP TÁC TRỰC TUYẾN</strong>
+                  <p class="cube-face-text">Google Docs · Meet · Drive 4 cấp &middot; Quản lý dự án Trello Nhóm 26</p>
+                </div>
+                <div class="cube-face cube-face-4">
+                  <span class="cube-track-tag">TRACK 05 &middot; MỤC 5.4</span>
+                  <strong class="cube-face-heading">AI TẠO SINH</strong>
+                  <p class="cube-face-text">ChatGPT · Gemini · Canva AI &middot; 40% AI / 60% biên tập cá nhân (10 Slide)</p>
+                </div>
+                <div class="cube-face cube-face-5">
+                  <span class="cube-track-tag">TRACK 06 &middot; MỤC 6.4</span>
+                  <strong class="cube-face-heading">ĐẠO ĐỨC &amp; AI</strong>
+                  <p class="cube-face-text">Thông tư 49/2026 &middot; Nhật ký 3 Prompt &middot; 6 nguyên tắc liêm chính học thuật</p>
+                </div>
+              </div>
+            </div>
+            <span class="interactive-3d-hint">Kéo để xoay 3D &#8635;</span>
+          </div>
+        </section>
+
+        <!-- BẢN ĐỒ HÀNH TRÌNH 6 BÀI: PHONG CÁCH THANH TIẾN TRÌNH ALBUM (01 -> 06) -->
+        <section class="album-progress-section reveal-item" aria-label="Bản đồ hành trình 6 bài tập dạng thanh tiến trình Album">
+          <div class="album-progress-header">
+            <span class="journey-eyebrow">ALBUM TIMELINE &middot; TRACK 01 &rarr; TRACK 06</span>
+            <h3 class="journey-title">HÀNH TRÌNH 06 TRACK HỌC PHẦN</h3>
+            <p class="journey-sub print-hide">Bấm trực tiếp vào từng mốc trên thanh tiến trình Album để mở thẳng cửa sổ 4 tab của bài tập tương ứng.</p>
+          </div>
+
+          <div class="album-scrubber">
+            <div class="scrubber-rail" aria-hidden="true">
+              <div class="scrubber-fill"></div>
+            </div>
+            <ol class="scrubber-stops">
+              <li>
+                <button type="button" class="journey-stop" data-journey-index="0" aria-label="Mở Bài 1: Tổ chức tệp">
+                  <span class="stop-disc stop-coral">01</span>
+                  <span class="stop-info"><strong>BÀI 1</strong><span>Tổ chức tệp</span><small>01:40</small></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="journey-stop" data-journey-index="1" aria-label="Mở Bài 2: Tìm kiếm học thuật">
+                  <span class="stop-disc stop-honey">02</span>
+                  <span class="stop-info"><strong>BÀI 2</strong><span>Tìm kiếm học thuật</span><small>02:40</small></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="journey-stop" data-journey-index="2" aria-label="Mở Bài 3: Viết Prompt">
+                  <span class="stop-disc stop-violet">03</span>
+                  <span class="stop-info"><strong>BÀI 3</strong><span>Viết Prompt</span><small>03:40</small></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="journey-stop" data-journey-index="3" aria-label="Mở Bài 4: Hợp tác số">
+                  <span class="stop-disc stop-coral">04</span>
+                  <span class="stop-info"><strong>BÀI 4</strong><span>Hợp tác số</span><small>04:40</small></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="journey-stop" data-journey-index="4" aria-label="Mở Bài 5: AI sáng tạo">
+                  <span class="stop-disc stop-honey">05</span>
+                  <span class="stop-info"><strong>BÀI 5</strong><span>AI sáng tạo</span><small>05:40</small></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="journey-stop" data-journey-index="5" aria-label="Mở Bài 6: Đạo đức AI">
+                  <span class="stop-disc stop-violet">06</span>
+                  <span class="stop-info"><strong>BÀI 6</strong><span>Đạo đức AI</span><small>06:40</small></span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Lời cảm ơn trang trọng & nút ✦ REPLAY · THE END ✦ -->
+        <div class="reflection-gratitude reveal-item">
+          <span class="reflection-gratitude-ornament" aria-hidden="true">&#9834; &middot; &#10022; &middot; &#9835;</span>
+          <p class="reflection-gratitude-text">
+            Em xin chân thành cảm ơn sự hướng dẫn và giảng dạy của các thầy cô giảng viên!
+          </p>
+          <div class="the-end-wrap print-hide">
+            <button type="button" class="btn-the-end" id="theEndBtn">
+              <span aria-hidden="true">&#10022;</span>
+              <span>REPLAY &middot; THE END</span>
+              <span aria-hidden="true">&#10022;</span>
+            </button>
+            <p class="the-end-message" id="theEndMessage" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       CHÂN TRANG (FOOTER)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-name">NGUYỄN THỊ CHÚC &middot; MSV: 25031436 &middot; K70 QLTT.B &middot; VNU-USSH 2026</p>
+        <p class="footer-school">Trường Đại học Khoa học Xã hội và Nhân văn — Đại học Quốc gia Hà Nội</p>
+        <div class="footer-credit">
+          <span>Được thiết kế bởi Nguyễn Thị Chúc — Sinh viên ngành Quản lý thông tin</span>
+          <span class="footer-credit-en">Vinyl Concept Edition &middot; VNU1001 Side A</span>
+        </div>
+      </div>
+      <div class="footer-actions print-hide">
+        <button type="button" class="btn btn-outline btn-sm js-qr-btn">MÃ QR</button>
+        <button type="button" class="btn btn-coral btn-sm js-print-btn">XUẤT PDF</button>
+        <a href="#hero" class="btn btn-outline btn-sm" data-view-target="hero">VỀ BÌA ALBUM</a>
+        <a href="#top" class="btn btn-outline btn-sm js-scroll-top">LÊN ĐẦU TRANG &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL CHI TIẾT BÀI TẬP — 4 TAB TƯƠNG TÁC
+       ===================================================================== -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <span class="modal-badge" id="modalBadge">TRACK 01 &middot; MỤC 1.4</span>
+          <h3 class="modal-title" id="modalTitle">TIÊU ĐỀ BÀI TẬP</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Đóng cửa sổ chi tiết">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs-bar" id="modalTabsBar" role="tablist" aria-label="Chuyển đổi 4 nội dung chi tiết bài tập">
+        <button type="button" class="modal-tab-btn is-active" role="tab" aria-selected="true" data-modal-tab="overview">
+          <span class="modal-tab-num">01</span>
+          <span>Mục tiêu &amp; Bài học</span>
+        </button>
+        <button type="button" class="modal-tab-btn" role="tab" aria-selected="false" data-modal-tab="details">
+          <span class="modal-tab-num">02</span>
+          <span>Nội dung chi tiết</span>
+        </button>
+        <button type="button" class="modal-tab-btn" role="tab" aria-selected="false" data-modal-tab="lab">
+          <span class="modal-tab-num">03</span>
+          <span>Thực hành tương tác</span>
+        </button>
+        <button type="button" class="modal-tab-btn" role="tab" aria-selected="false" data-modal-tab="pdf">
+          <span class="modal-tab-num">04</span>
+          <span>Xem PDF toàn văn</span>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="modalPrev">&larr; TRACK TRƯỚC</button>
+        <span class="modal-progress" id="modalProgress">TRACK 1 / 6</span>
+        <button type="button" class="btn btn-coral btn-sm" id="modalNext">TRACK TIẾP &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LINH VẬT MÈO ĐEO TAI NGHE (GÓC DƯỚI PHẢI · TỰ ẨN KHI MỞ MODAL / XOAY 3D)
+       ===================================================================== -->
+  <div class="cat-mascot print-hide" id="catMascot">
+    <div class="cat-speech-bubble" id="catSpeechBubble" role="status" aria-live="polite" hidden>
+      <span class="cat-speech-text" id="catSpeechText">Bấm Phát Album để mở đĩa nhạc tri thức của em nhé!</span>
+    </div>
+    <button
+      type="button"
+      class="cat-trigger"
+      id="catTrigger"
+      aria-label="Tương tác với chú mèo đeo tai nghe"
+      title="Bấm vào chú mèo nhé!"
+    >
+      <div class="cat-shadow" aria-hidden="true"></div>
+      <div class="cat-hopper" id="catHopper" aria-hidden="true">
+        <svg class="cat-svg" viewBox="0 0 120 132" width="90" height="98" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Đuôi mèo -->
+          <g class="cat-tail">
+            <path d="M84 98 C106 96 114 75 105 59 C100 51 91 56 94 65 C99 76 93 86 82 88 Z" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M104 61 C106 56 102 53 98 56" stroke="#E87A5D" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <!-- Thân mèo -->
+          <g class="cat-body">
+            <path d="M34 106 C33 84 42 72 60 72 C78 72 87 84 86 106 C86 113 80 116 72 116 L48 116 C40 116 34 113 34 106 Z" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.3" stroke-linejoin="round" />
+            <ellipse cx="60" cy="99" rx="14" ry="12" fill="#E5B352" opacity="0.24" />
+            <!-- Vòng cổ tím khói & mặt vàng mật ong -->
+            <path d="M41 76 Q60 85 79 76 L77 83 Q60 91 43 83 Z" fill="#8B7BB8" stroke="#1E1B18" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="60" cy="86.5" r="4.8" fill="#E5B352" stroke="#1E1B18" stroke-width="1.8" />
+            <ellipse cx="48" cy="113" rx="7.5" ry="5.2" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.2" />
+            <ellipse cx="72" cy="113" rx="7.5" ry="5.2" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.2" />
+          </g>
+          <!-- Đầu mèo + Tai nghe phòng thu -->
+          <g class="cat-head" id="catHead">
+            <!-- Tai mèo -->
+            <path d="M32 45 L26 20 Q26 16 31 18 L50 32 Z" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M33 39 L30 24 L44 34 Z" fill="#E87A5D" opacity="0.7" />
+            <path d="M88 45 L94 20 Q94 16 89 18 L70 32 Z" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M87 39 L90 24 L76 34 Z" fill="#E87A5D" opacity="0.7" />
+
+            <!-- Khuôn mặt -->
+            <ellipse cx="60" cy="54" rx="31" ry="25" fill="#FFFDF9" stroke="#1E1B18" stroke-width="2.3" />
+            <ellipse cx="37" cy="61" rx="5.5" ry="3.2" fill="#E87A5D" opacity="0.45" />
+            <ellipse cx="83" cy="61" rx="5.5" ry="3.2" fill="#E87A5D" opacity="0.45" />
+
+            <!-- Gọng tai nghe vòng qua đỉnh đầu -->
+            <path d="M27 52 C27 25, 42 15, 60 15 C78 15, 93 25, 93 52" stroke="#1E1B18" stroke-width="4.6" stroke-linecap="round" fill="none" />
+            <path d="M27 52 C27 25, 42 15, 60 15 C78 15, 93 25, 93 52" stroke="#E5B352" stroke-width="2" stroke-linecap="round" fill="none" />
+            <!-- Chụp tai trái & phải -->
+            <rect x="21" y="45" width="9" height="17" rx="4.5" fill="#E87A5D" stroke="#1E1B18" stroke-width="2" />
+            <rect x="90" y="45" width="9" height="17" rx="4.5" fill="#E87A5D" stroke="#1E1B18" stroke-width="2" />
+
+            <!-- Mắt liếc theo chuột -->
+            <g>
+              <circle cx="46" cy="53" r="8" fill="#FFFFFF" stroke="#1E1B18" stroke-width="2" />
+              <g id="catPupilLeft">
+                <circle cx="46" cy="53" r="4.5" fill="#1E1B18" />
+                <circle cx="44.3" cy="51.2" r="1.6" fill="#FFFFFF" />
+              </g>
+            </g>
+            <g>
+              <circle cx="74" cy="53" r="8" fill="#FFFFFF" stroke="#1E1B18" stroke-width="2" />
+              <g id="catPupilRight">
+                <circle cx="74" cy="53" r="4.5" fill="#1E1B18" />
+                <circle cx="72.3" cy="51.2" r="1.6" fill="#FFFFFF" />
+              </g>
+            </g>
+
+            <!-- Mũi & miệng -->
+            <polygon points="57,60 63,60 60,63.5" fill="#E87A5D" stroke="#1E1B18" stroke-width="0.9" stroke-linejoin="round" />
+            <path d="M54 65.5 Q57 69 60 65.2 Q63 69 66 65.5" stroke="#1E1B18" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- Hiệu ứng phóng to thẻ khi chọn từ Bìa Album -->
+  <div class="card-zoom-overlay print-hide" id="cardZoomOverlay" aria-hidden="true">
+    <div class="card-zoom-panel" id="cardZoomPanel">
+      <span class="card-zoom-badge" id="cardZoomBadge">01 &middot; HỒ SƠ SINH VIÊN</span>
+      <p class="card-zoom-title" id="cardZoomTitle">NGUYỄN THỊ CHÚC</p>
+      <div class="card-zoom-line" aria-hidden="true"></div>
+      <p class="card-zoom-sub" id="cardZoomSub">VNU1001 &middot; SIDE A</p>
+    </div>
+  </div>
+
+  <!-- Canvas Sparkle theo con trỏ chuột & Pháo giấy + Nốt nhạc -->
+  <canvas class="cursor-sparkle-canvas print-hide" id="cursorSparkleCanvas" aria-hidden="true"></canvas>
+  <canvas class="confetti-burst-canvas print-hide" id="confettiBurstCanvas" aria-hidden="true"></canvas>
+
+  <!-- Popup Mã QR chia sẻ -->
+  <div class="qr-modal-overlay print-hide" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+    <div class="qr-modal-card" role="document">
+      <button type="button" class="modal-close qr-modal-close" id="qrModalClose" aria-label="Đóng cửa sổ Mã QR">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="qr-modal-badge">CHIA SẺ NHANH &middot; ALBUM VINYL</span>
+      <h3 class="qr-modal-title" id="qrModalTitle">QUÉT MÃ QR MỞ PORTFOLIO</h3>
+      <p class="qr-modal-desc">Dùng camera điện thoại để mở trực tiếp Digital Portfolio — Đĩa Nhạc Tri Thức của Nguyễn Thị Chúc.</p>
+      <div class="qr-code-frame">
+        <div class="qr-code-mount" id="qrCodeMount" aria-label="Mã QR dẫn tới https://nguyen-thi-chuc.github.io/vinyl-portfolio/"></div>
+      </div>
+      <div class="qr-link-box">
+        <code class="qr-link-url" id="qrLinkUrl">https://nguyen-thi-chuc.github.io/vinyl-portfolio/</code>
+      </div>
+      <button type="button" class="btn btn-coral qr-copy-btn" id="copyPortfolioLinkBtn">
+        <span id="copyLinkBtnText">Sao chép link</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CDN nhẹ: QRCode Generator & PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+</body>
+</html>
