@@ -44,7 +44,9 @@
   // About 3D Sleeve Card
   const avatarSleeve3d = document.getElementById('avatarSleeve3d');
   const sleeve3dFlipper = document.getElementById('sleeve3dFlipper');
+  const sleeve3dGlare = document.getElementById('sleeve3dGlare');
   const sleeveQuickFlipBtn = document.getElementById('sleeveQuickFlipBtn');
+  const siteFooter = document.querySelector('.site-footer');
 
   // Projects & Sticky Bookmark & Modal
   const driveStickyBookmark = document.getElementById('driveStickyBookmark');
@@ -232,6 +234,7 @@
     }
 
     syncCatVisibility();
+    if (typeof syncCatFooterOffset === 'function') syncCatFooterOffset();
   }
 
   viewTargets.forEach(function (el) {
@@ -381,6 +384,14 @@
       const normY = ((s3d.rotY % 360) + 360) % 360;
       const isBack = normY > 90 && normY < 270;
       avatarSleeve3d.setAttribute('aria-pressed', String(isBack));
+      if (sleeve3dGlare) {
+        const gx = Math.max(10, Math.min(90, 50 + Math.sin((s3d.rotY * Math.PI) / 180) * 38));
+        const gy = Math.max(10, Math.min(90, 50 - Math.sin((s3d.rotX * Math.PI) / 180) * 38));
+        const glareOpacity = Math.min(0.85, 0.25 + (Math.abs(s3d.velX) + Math.abs(s3d.velY)) * 0.06 + (s3d.isDragging ? 0.22 : 0));
+        sleeve3dGlare.style.setProperty('--s3d-glare-x', gx.toFixed(1) + '%');
+        sleeve3dGlare.style.setProperty('--s3d-glare-y', gy.toFixed(1) + '%');
+        sleeve3dGlare.style.setProperty('--s3d-glare-o', glareOpacity.toFixed(2));
+      }
     }
 
     function stepSleeveMotion() {
@@ -1017,6 +1028,10 @@
     }
   ];
 
+  const SVG_SPARKLE = '<svg class="inline-ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path></svg>';
+  const SVG_RESET = '<svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>';
+  const SVG_RESTORE = '<svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36"></path><polyline points="3 3 3 9 9 9"></polyline></svg>';
+
   const ASSIGNMENTS_DATA = [
     /* BÀI 1 */
     {
@@ -1025,7 +1040,7 @@
           '<div class="m-card"><span class="m-card-eyebrow">MỤC TIÊU BÀI TẬP</span><h4>LÀM CHỦ QUẢN LÝ TỆP TIN &amp; THƯ MỤC</h4><p>Rèn luyện thành thạo 12 thao tác nền tảng trên <strong>Windows 11 File Explorer</strong>: khởi tạo thư mục ngoài ổ đĩa hệ thống, tạo – đổi tên tệp chuẩn hóa, phân biệt bản chất giữa <em>Copy</em> và <em>Cut</em>, xử lý xóa tạm thời, xóa vĩnh viễn và khôi phục dữ liệu từ Thùng rác (Recycle Bin).</p></div>' +
           '<div class="m-card"><span class="m-card-eyebrow">BỐI CẢNH &amp; CHỦ ĐỀ THỰC HIỆN</span><h4>THỰC HÀNH TRỰC TIẾP TRÊN Ổ ĐĨA D:</h4><p>Em thực hành xây dựng cấu trúc <code>D:\\ThucHanh_NguyenThiChuc\\TaiLieu</code>, thao tác tuần tự trên hai tệp văn bản <code>GhiChuQuanTrong.txt</code> và <code>DiChuyen.txt</code>, đồng thời ghi lại đầy đủ ảnh chụp minh chứng từng bước cho học phần <strong>VNU1001 K70 13</strong>.</p></div>' +
         '</div>' +
-        '<div class="m-reflection-box"><h4>&#10022; BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</h4><p>Qua bài thực hành đầu tiên, em nhận ra việc tổ chức tệp tin ngoài ổ đĩa hệ thống (ổ D:) và đặt tên không dấu liền mạch (<code>ThucHanh_NguyenThiChuc</code>) không chỉ giúp tìm kiếm nhanh mà còn bảo vệ dữ liệu học tập an toàn khi máy tính gặp sự cố hệ điều hành. Đặc biệt, thao tác thử nghiệm <code>Delete</code> so với <code>Shift + Delete</code> giúp em hình thành thói quen kiểm tra kỹ trước khi xóa vĩnh viễn tài liệu quan trọng.</p><div class="m-tags-row"><span class="m-chip">Windows 11 File Explorer</span><span class="m-chip">Quy tắc đặt tên tệp</span><span class="m-chip">Copy vs Cut</span><span class="m-chip">Delete vs Shift+Delete</span></div></div>',
+        '<div class="m-reflection-box"><h4 class="inline-icon-wrap">' + SVG_SPARKLE + ' <span>BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</span></h4><p>Qua bài thực hành đầu tiên, em nhận ra việc tổ chức tệp tin ngoài ổ đĩa hệ thống (ổ D:) và đặt tên không dấu liền mạch (<code>ThucHanh_NguyenThiChuc</code>) không chỉ giúp tìm kiếm nhanh mà còn bảo vệ dữ liệu học tập an toàn khi máy tính gặp sự cố hệ điều hành. Đặc biệt, thao tác thử nghiệm <code>Delete</code> so với <code>Shift + Delete</code> giúp em hình thành thói quen kiểm tra kỹ trước khi xóa vĩnh viễn tài liệu quan trọng.</p><div class="m-tags-row"><span class="m-chip">Windows 11 File Explorer</span><span class="m-chip">Quy tắc đặt tên tệp</span><span class="m-chip">Copy vs Cut</span><span class="m-chip">Delete vs Shift+Delete</span></div></div>',
       detailsHtml:
         '<div class="m-section-block"><h4><span class="step-num">1</span> 12 BƯỚC THỰC HÀNH CHUẨN TRÊN WINDOWS 11 FILE EXPLORER</h4><ol class="m-step-grid">' +
           '<li class="m-step-item"><span class="m-step-num">01</span><span>Mở <strong>File Explorer</strong> bằng tổ hợp phím <code>Windows + E</code> hoặc biểu tượng thư mục trên thanh tác vụ.</span></li>' +
@@ -1046,11 +1061,11 @@
           '<tr><td><strong>Delete vs Shift + Delete</strong></td><td><code>Del</code> / <code>Shift+Del</code></td><td>Delete đưa tệp vào Recycle Bin (có thể Restore); Shift+Delete xóa vĩnh viễn ngay lập tức.</td><td>Ưu tiên xóa thường để an toàn; chỉ dùng Shift+Delete cho tệp rác dung lượng lớn đã kiểm tra kỹ.</td></tr>' +
         '</tbody></table></div></div>',
       labHtml:
-        '<div class="minilab-shell"><div class="minilab-header"><div><span class="minilab-badge">MINI-LAB TƯƠNG TÁC · TRACK 01</span><h4 class="minilab-title">MÔ PHỎNG WINDOWS 11 FILE EXPLORER</h4><p class="minilab-sub">Bấm các nút thao tác bên dưới để kiểm chứng trực tiếp sự khác biệt giữa Copy, Cut, Xóa thường, Shift + Delete và Restore.</p></div><button type="button" class="win-act-btn" data-w1-act="reset">&#8635; Làm lại từ đầu</button></div>' +
+        '<div class="minilab-shell"><div class="minilab-header"><div><span class="minilab-badge">MINI-LAB TƯƠNG TÁC · TRACK 01</span><h4 class="minilab-title">MÔ PHỎNG WINDOWS 11 FILE EXPLORER</h4><p class="minilab-sub">Bấm các nút thao tác bên dưới để kiểm chứng trực tiếp sự khác biệt giữa Copy, Cut, Xóa thường, Shift + Delete và Restore.</p></div><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="reset">' + SVG_RESET + '<span>Làm lại từ đầu</span></button></div>' +
         '<p class="minilab-guide-tip"><strong>Gợi ý:</strong> Hãy bấm <strong>&ldquo;Copy vào TaiLieu&rdquo;</strong> hoặc <strong>&ldquo;Cut DiChuyen.txt&rdquo;</strong> trước để kích hoạt các nút Xóa / Khôi phục.</p>' +
         '<div class="win-window"><div class="win-titlebar"><span>&#128193; File Explorer &mdash; D:\\ThucHanh_NguyenThiChuc</span><span class="win-dots"><i style="background:#E5B352"></i><i style="background:#8B7BB8"></i><i style="background:#E87A5D"></i></span></div>' +
         '<div class="win-addressbar">This PC &rsaquo; New Volume (D:) &rsaquo; ThucHanh_NguyenThiChuc &rsaquo; TaiLieu</div>' +
-        '<div class="win-toolbar"><button type="button" class="win-act-btn" data-w1-act="copy">&#128203; Copy vào TaiLieu</button><button type="button" class="win-act-btn" data-w1-act="cut">&#9986; Cut DiChuyen.txt</button><button type="button" class="win-act-btn win-act-danger" data-w1-act="del">&#128465; Xóa vào Thùng rác</button><button type="button" class="win-act-btn win-act-danger" data-w1-act="shiftdel">&#9888; Shift + Delete</button><button type="button" class="win-act-btn win-act-restore" data-w1-act="restore">&#8634; Khôi phục (Restore)</button></div>' +
+        '<div class="win-toolbar"><button type="button" class="win-act-btn" data-w1-act="copy">&#128203; Copy vào TaiLieu</button><button type="button" class="win-act-btn" data-w1-act="cut">&#9986; Cut DiChuyen.txt</button><button type="button" class="win-act-btn win-act-danger" data-w1-act="del">&#128465; Xóa vào Thùng rác</button><button type="button" class="win-act-btn win-act-danger" data-w1-act="shiftdel">&#9888; Shift + Delete</button><button type="button" class="win-act-btn win-act-restore inline-icon-wrap" data-w1-act="restore">' + SVG_RESTORE + '<span>Khôi phục (Restore)</span></button></div>' +
         '<div class="win-panes"><div class="win-pane"><div class="win-pane-head">D:\\ThucHanh_NguyenThiChuc</div><div data-w1-pane="root"></div></div><div class="win-pane"><div class="win-pane-head">...\\TaiLieu (Thư mục con)</div><div data-w1-pane="tailieu"></div></div><div class="win-pane"><div class="win-pane-head">&#128465; Recycle Bin (Thùng rác)</div><div data-w1-pane="recycle"></div></div></div>' +
         '<div class="win-log-bar" data-w1-log>Trạng thái ban đầu: Em đã tạo sẵn GhiChuQuanTrong.txt, DiChuyen.txt và thư mục con TaiLieu. Hãy bấm thử từng thao tác!</div></div></div>',
       bindLab: function (container) {
@@ -1103,7 +1118,7 @@
             state.root = ['GhiChuQuanTrong.txt', 'DiChuyen.txt'];
             state.tailieu = [];
             state.recycle = [];
-            state.log = '↺ Đã đặt lại mô phỏng về trạng thái ban đầu.';
+            state.log = 'Đã đặt lại mô phỏng về trạng thái ban đầu.';
           }
           update();
         });
@@ -1118,7 +1133,7 @@
           '<div class="m-card"><span class="m-card-eyebrow">MỤC TIÊU BÀI TẬP</span><h4>TÌM KIẾM &amp; THẨM ĐỊNH NGUỒN HỌC THUẬT</h4><p>Thành thạo chiến lược tìm kiếm tài liệu khoa học bằng toán tử Boolean và cụm từ chính xác, chấm điểm độ tin cậy nguồn tin theo tiêu chí học thuật và lập danh mục tài liệu tham khảo chuẩn <strong>Harvard</strong>.</p></div>' +
           '<div class="m-card"><span class="m-card-eyebrow">CHỦ ĐỀ NGHIÊN CỨU</span><h4>PHƯƠNG PHÁP ZETTELKASTEN CHO SINH VIÊN QLTT</h4><p>Đề tài: <em>&ldquo;Áp dụng phương pháp ghi chú mạng lưới Zettelkasten nhằm khắc phục tình trạng phân mảnh kiến thức của sinh viên ngành Quản lý thông tin, Trường ĐH KHXH&amp;NV – ĐHQGHN&rdquo;</em> (giai đoạn tài liệu <strong>2020–2026</strong>).</p></div>' +
         '</div>' +
-        '<div class="m-reflection-box"><h4>&#10022; BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</h4><p>Quá trình sàng lọc 11 nguồn tài liệu quốc tế giúp em hiểu rõ sự khác biệt giữa bài báo có phản biện kín (peer-reviewed có DOI trên ACM, IJET, Taylor &amp; Francis) với nguồn preprint (SSRN, Qeios) hay sách hướng dẫn thực hành. Em rèn được kỹ năng đánh giá nguồn tin bằng chứng cứ khách quan thay vì tin vào thứ hạng tìm kiếm mặc định.</p><div class="m-tags-row"><span class="m-chip">Google Scholar</span><span class="m-chip">ACM · ASEE · SSRN</span><span class="m-chip">11 nguồn học thuật (7.5–9.5/10)</span><span class="m-chip">Trích dẫn chuẩn Harvard</span></div></div>',
+        '<div class="m-reflection-box"><h4 class="inline-icon-wrap">' + SVG_SPARKLE + ' <span>BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</span></h4><p>Quá trình sàng lọc 11 nguồn tài liệu quốc tế giúp em hiểu rõ sự khác biệt giữa bài báo có phản biện kín (peer-reviewed có DOI trên ACM, IJET, Taylor &amp; Francis) với nguồn preprint (SSRN, Qeios) hay sách hướng dẫn thực hành. Em rèn được kỹ năng đánh giá nguồn tin bằng chứng cứ khách quan thay vì tin vào thứ hạng tìm kiếm mặc định.</p><div class="m-tags-row"><span class="m-chip">Google Scholar</span><span class="m-chip">ACM · ASEE · SSRN</span><span class="m-chip">11 nguồn học thuật (7.5–9.5/10)</span><span class="m-chip">Trích dẫn chuẩn Harvard</span></div></div>',
       detailsHtml:
         '<div class="m-section-block"><h4><span class="step-num">1</span> CHIẾN LƯỢC TỪ KHÓA &amp; 5 NHÓM NGUỒN HỌC THUẬT</h4><p style="font-size:0.88rem;margin-bottom:10px;">Từ khóa &amp; toán tử chính: <code>"Zettelkasten"</code>, <code>"Digital Zettelkasten" AND "Personal Knowledge Management"</code>, <code>"AI Zettelkasten"</code> (ưu tiên tiếng Anh giai đoạn 2020–2026).</p><div class="m-insight-grid">' +
           '<div class="m-insight-card"><strong>CSDL &amp; Tạp chí chuyên ngành</strong><p>Google Scholar, <em>International Journal of Electronics and Telecommunications (IJET)</em>, <em>Journal of Teaching in Travel &amp; Tourism (T&amp;F)</em>.</p></div>' +
@@ -1207,7 +1222,7 @@
           '<div class="m-card"><span class="m-card-eyebrow">MỤC TIÊU BÀI TẬP</span><h4>TINH CHỈNH PROMPT QUA 3 CẤP ĐỘ</h4><p>Thực nghiệm quy trình cải tiến câu lệnh Prompt lặp lại qua 3 phiên bản (<strong>Cơ bản &rarr; Cải tiến &rarr; Nâng cao</strong>) trên ChatGPT, phân tích nguyên nhân nâng cao chất lượng đầu ra và đúc kết bộ nguyên tắc viết Prompt cá nhân.</p></div>' +
           '<div class="m-card"><span class="m-card-eyebrow">3 TÁC VỤ THỰC NGHIỆM</span><h4>TÓM TẮT · GIẢI THÍCH · RA ĐỀ ÔN TẬP</h4><p>Em áp dụng thực tế cho 3 bài toán học tập đại học: (1) Tóm tắt bài báo <em>The AI Zettelkasten</em> (18.622 token); (2) Giải thích khái niệm <em>LLM</em> cho sinh viên Quản lý thông tin; (3) Thiết kế bộ câu hỏi ôn tập môn <em>Chủ nghĩa xã hội khoa học</em>.</p></div>' +
         '</div>' +
-        '<div class="m-reflection-box"><h4>&#10022; BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</h4><p>Bài thực hành giúp em thay đổi hoàn toàn cách giao tiếp với AI: chất lượng câu trả lời phụ thuộc trực tiếp vào độ rõ của vai trò, đối tượng đọc, tư duy từng bước (Chain-of-Thought) và ràng buộc định dạng. Đồng thời, số liệu kiểm toán từ bài báo <em>The AI Zettelkasten</em> (2,4% bịa đặt, 10,4% nhận định sai) nhắc nhở em luôn giữ vai trò <strong>Human-in-the-loop</strong> để kiểm chứng chéo.</p><div class="m-tags-row"><span class="m-chip">Role &amp; Audience</span><span class="m-chip">Chain-of-Thought</span><span class="m-chip">Few-shot &amp; Analogy</span><span class="m-chip">Output Constraints</span></div></div>',
+        '<div class="m-reflection-box"><h4 class="inline-icon-wrap">' + SVG_SPARKLE + ' <span>BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</span></h4><p>Bài thực hành giúp em thay đổi hoàn toàn cách giao tiếp với AI: chất lượng câu trả lời phụ thuộc trực tiếp vào độ rõ của vai trò, đối tượng đọc, tư duy từng bước (Chain-of-Thought) và ràng buộc định dạng. Đồng thời, số liệu kiểm toán từ bài báo <em>The AI Zettelkasten</em> (2,4% bịa đặt, 10,4% nhận định sai) nhắc nhở em luôn giữ vai trò <strong>Human-in-the-loop</strong> để kiểm chứng chéo.</p><div class="m-tags-row"><span class="m-chip">Role &amp; Audience</span><span class="m-chip">Chain-of-Thought</span><span class="m-chip">Few-shot &amp; Analogy</span><span class="m-chip">Output Constraints</span></div></div>',
       detailsHtml:
         '<div class="m-section-block"><h4><span class="step-num">1</span> 3 LÝ DO PROMPT NÂNG CAO VƯỢT TRỘI</h4><div class="m-insight-grid">' +
           '<div class="m-insight-card"><strong>1. Thu hẹp không gian ngữ nghĩa</strong><p>Gán vai trò (Role) và định vị người đọc (Audience Framing) giúp AI chọn đúng giọng văn học thuật, thuật ngữ ngành và mức độ chuyên sâu.</p></div>' +
@@ -1260,7 +1275,7 @@
           '<div class="m-card"><span class="m-card-eyebrow">MỤC TIÊU BÀI TẬP</span><h4>VẬN DỤNG ĐỒNG BỘ CÔNG CỤ HỢP TÁC SỐ</h4><p>Phối hợp nhịp nhàng hệ sinh thái <strong>Google Workspace</strong> (Docs, Meet, Drive) để đồng biên tập tài liệu, điều phối họp nhóm trực tuyến và xây dựng cây thư mục 4 cấp chuẩn hóa cho dự án nhóm.</p></div>' +
           '<div class="m-card"><span class="m-card-eyebrow">DỰ ÁN NHÓM THỰC TẾ</span><h4>QUẢN LÝ DỰ ÁN NHỎ TRÊN TRELLO (NHÓM 26)</h4><p>Cùng 5 thành viên trong Nhóm 26 triển khai chủ đề <em>&ldquo;Thiết lập và quản lý một dự án nhỏ trên Trello&rdquo;</em> trong 4 mốc tiến độ rõ ràng từ <strong>09/11/2026</strong> đến <strong>12/11/2026</strong>.</p></div>' +
         '</div>' +
-        '<div class="m-reflection-box"><h4>&#10022; BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</h4><p>Làm việc nhóm trực tuyến chỉ thực sự hiệu quả khi đi kèm kỷ luật quy ước chung: khóa khung định dạng trên Google Docs và gom ý kiến qua Comments, áp dụng quy tắc Giơ tay khi họp Google Meet, và chuẩn hóa tên thư mục bằng dấu <code>*</code> kèm lịch học trên Google Drive để tránh thất lạc tài liệu của cả 6 học phần.</p><div class="m-tags-row"><span class="m-chip">Google Docs (Comments)</span><span class="m-chip">Google Meet</span><span class="m-chip">Google Drive (4 cấp)</span><span class="m-chip">Trello · Nhóm 26</span></div></div>',
+        '<div class="m-reflection-box"><h4 class="inline-icon-wrap">' + SVG_SPARKLE + ' <span>BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</span></h4><p>Làm việc nhóm trực tuyến chỉ thực sự hiệu quả khi đi kèm kỷ luật quy ước chung: khóa khung định dạng trên Google Docs và gom ý kiến qua Comments, áp dụng quy tắc Giơ tay khi họp Google Meet, và chuẩn hóa tên thư mục bằng dấu <code>*</code> kèm lịch học trên Google Drive để tránh thất lạc tài liệu của cả 6 học phần.</p><div class="m-tags-row"><span class="m-chip">Google Docs (Comments)</span><span class="m-chip">Google Meet</span><span class="m-chip">Google Drive (4 cấp)</span><span class="m-chip">Trello · Nhóm 26</span></div></div>',
       detailsHtml:
         '<div class="m-section-block"><h4><span class="step-num">1</span> ĐÁNH GIÁ BỘ 3 CÔNG CỤ HỢP TÁC GOOGLE WORKSPACE</h4><div class="m-table-wrap"><table class="m-table"><thead><tr><th>Công cụ</th><th>Ưu điểm nổi bật</th><th>Hạn chế gặp phải</th><th>Giải pháp khắc phục của em</th></tr></thead><tbody>' +
           '<tr><td><strong>Google Docs</strong></td><td>Cộng tác thời gian thực, gắn câu hỏi bằng Comments, tự động lưu lịch sử.</td><td>Nhiều thành viên gõ trực tiếp cùng lúc dễ làm nhảy bullets và lệch cỡ chữ.</td><td>Khóa khung gốc (Times New Roman 13), yêu cầu góp ý qua Nhận xét bên lề phải trước khi hợp nhất.</td></tr>' +
@@ -1314,7 +1329,7 @@
           '<div class="m-card"><span class="m-card-eyebrow">MỤC TIÊU BÀI TẬP</span><h4>KẾT HỢP AI TẠO SINH &amp; SÁNG TẠO CÁ NHÂN (&gt;50%)</h4><p>Điều phối đồng thời 3 công cụ AI tạo sinh (<strong>ChatGPT</strong>, <strong>Google Gemini</strong>, <strong>Canva AI</strong>) với tỷ trọng <strong>60% biên tập thủ công của cá nhân</strong> để hoàn thiện sản phẩm thuyết trình số thẩm mỹ và có chiều sâu học thuật.</p></div>' +
           '<div class="m-card"><span class="m-card-eyebrow">SẢN PHẨM ĐA PHƯƠNG TIỆN</span><h4>BỘ 10 SLIDE KỸ NĂNG MỀM SINH VIÊN KHXH&amp;NV</h4><p>Chủ đề: <em>&ldquo;Phát triển kỹ năng mềm cho sinh viên khối ngành Khoa học Xã hội và Nhân văn trong kỷ nguyên số&rdquo;</em> — bảng màu kem ấm, cam san hô &amp; xanh lá xô thơm, thiết kế hoàn thiện trên Canva.</p></div>' +
         '</div>' +
-        '<div class="m-reflection-box"><h4>&#10022; BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</h4><p>Mỗi công cụ AI chỉ mạnh ở một khâu riêng biệt và không thể tự tạo ra sản phẩm hoàn chỉnh nếu thiếu bàn tay điều phối của con người. AI giúp em chuyển quy trình từ tuyến tính tốn thời gian sang mô hình cộng tác lặp (<em>Prompt định hướng &rarr; Đánh giá phản biện &rarr; Biên tập cá nhân hóa</em>), dành nhiều thời gian hơn cho bản sắc và sự thấu cảm của sinh viên KHXH&amp;NV.</p><div class="m-tags-row"><span class="m-chip">ChatGPT (Dàn ý 10 slide)</span><span class="m-chip">Google Gemini (Vector đồng bộ)</span><span class="m-chip">Canva AI (Khung bố cục)</span><span class="m-chip">40% AI · 60% Cá nhân</span></div></div>',
+        '<div class="m-reflection-box"><h4 class="inline-icon-wrap">' + SVG_SPARKLE + ' <span>BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</span></h4><p>Mỗi công cụ AI chỉ mạnh ở một khâu riêng biệt và không thể tự tạo ra sản phẩm hoàn chỉnh nếu thiếu bàn tay điều phối của con người. AI giúp em chuyển quy trình từ tuyến tính tốn thời gian sang mô hình cộng tác lặp (<em>Prompt định hướng &rarr; Đánh giá phản biện &rarr; Biên tập cá nhân hóa</em>), dành nhiều thời gian hơn cho bản sắc và sự thấu cảm của sinh viên KHXH&amp;NV.</p><div class="m-tags-row"><span class="m-chip">ChatGPT (Dàn ý 10 slide)</span><span class="m-chip">Google Gemini (Vector đồng bộ)</span><span class="m-chip">Canva AI (Khung bố cục)</span><span class="m-chip">40% AI · 60% Cá nhân</span></div></div>',
       detailsHtml:
         '<div class="m-section-block"><h4><span class="step-num">1</span> SO SÁNH HIỆU QUẢ 3 CÔNG CỤ AI TẠO SINH ĐÃ SỬ DỤNG</h4><div class="m-table-wrap"><table class="m-table"><thead><tr><th>Công cụ</th><th>Vai trò</th><th>Điểm mạnh nổi bật</th><th>Hạn chế thực tế gặp phải</th></tr></thead><tbody>' +
           '<tr><td><strong>ChatGPT</strong></td><td>Tạo dàn ý &amp; nội dung</td><td>Lập cấu trúc 10 slide chặt chẽ, văn phong tiếng Việt tự nhiên, tự gợi ý thời lượng 9 phút và ý tưởng ảnh.</td><td>Nội dung còn lý thuyết chung, thiếu ví dụ đặc thù KHXH&amp;NV; màu đề xuất (xanh navy) chưa ấm áp.</td></tr>' +
@@ -1359,7 +1374,7 @@
           '<div class="m-card"><span class="m-card-eyebrow">MỤC TIÊU BÀI TẬP</span><h4>LIÊM CHÍNH HỌC THUẬT &amp; ĐẠO ĐỨC AI</h4><p>Nghiên cứu khung chính sách AI tại <strong>ĐHQGHN</strong>, <strong>Trường ĐH KHXH&amp;NV</strong> và <strong>Thông tư 49/2026/TT-BGDĐT</strong>; thực hành ghi nhật ký 3 Prompt kèm tuyên bố minh bạch và xây dựng bộ 6 nguyên tắc sử dụng AI có trách nhiệm.</p></div>' +
           '<div class="m-card"><span class="m-card-eyebrow">THỰC HÀNH MINH BẠCH AI</span><h4>NHẬT KÝ CHATGPT CHO ĐỀ TÀI THƯ VIỆN SỐ</h4><p>Áp dụng trực tiếp cho bài luận <em>&ldquo;Ứng dụng AI trong quản trị tri thức số tại thư viện đại học Việt Nam&rdquo;</em> (ngày <strong>09/12/2026</strong>), đối chiếu thực tế tại <strong>VNU-LIC</strong> và Luật Sở hữu trí tuệ Việt Nam.</p></div>' +
         '</div>' +
-        '<div class="m-reflection-box"><h4>&#10022; BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</h4><p>AI không thay thế tư duy mà chỉ mở rộng năng lực khi người học làm chủ được đạo đức và trách nhiệm số. Qua bài học cuối cùng này, em xây dựng cho mình kim chỉ nam gồm 6 nguyên tắc rõ ràng — từ tư duy độc lập, kiểm chứng nguồn tin đến minh bạch khai báo AI — để đồng hành xuyên suốt 4 năm đại học và công việc chuyên môn ngành Quản lý thông tin.</p><div class="m-tags-row"><span class="m-chip">Thông tư 49/2026/TT-BGDĐT</span><span class="m-chip">VNU-USSH &amp; Meta (5/2026)</span><span class="m-chip">Nhật ký 3 Prompt + Khai báo</span><span class="m-chip">6 Nguyên tắc AI cá nhân</span></div></div>',
+        '<div class="m-reflection-box"><h4 class="inline-icon-wrap">' + SVG_SPARKLE + ' <span>BÀI HỌC RÚT RA &amp; TỰ PHẢN TƯ CÁ NHÂN</span></h4><p>AI không thay thế tư duy mà chỉ mở rộng năng lực khi người học làm chủ được đạo đức và trách nhiệm số. Qua bài học cuối cùng này, em xây dựng cho mình kim chỉ nam gồm 6 nguyên tắc rõ ràng — từ tư duy độc lập, kiểm chứng nguồn tin đến minh bạch khai báo AI — để đồng hành xuyên suốt 4 năm đại học và công việc chuyên môn ngành Quản lý thông tin.</p><div class="m-tags-row"><span class="m-chip">Thông tư 49/2026/TT-BGDĐT</span><span class="m-chip">VNU-USSH &amp; Meta (5/2026)</span><span class="m-chip">Nhật ký 3 Prompt + Khai báo</span><span class="m-chip">6 Nguyên tắc AI cá nhân</span></div></div>',
       detailsHtml:
         '<div class="m-section-block"><h4><span class="step-num">1</span> CHÍNH SÁCH AI BẬC ĐẠI HỌC &amp; NHẬN ĐỊNH CÁ NHÂN</h4><div class="m-insight-grid">' +
           '<div class="m-insight-card"><strong>ĐHQGHN &amp; VNU-USSH</strong><p>Bắt buộc môn VNU1001 từ năm học 2025–2026; tháng 5/2026 USSH phối hợp Meta công bố bộ ba ấn phẩm mở về AI, tập huấn 100% giảng viên theo định hướng <em>&ldquo;AI mở rộng năng lực người học&rdquo;</em>.</p></div>' +
@@ -1372,13 +1387,13 @@
           '<tr><td><strong>Prompt 3</strong><br>Thách thức</td><td>&ldquo;Phân tích 3 thách thức về bản quyền, bảo mật và chi phí khi triển khai AI tại thư viện đại học Việt Nam, gợi ý giải pháp.&rdquo;</td><td>Đối chiếu với <strong>Luật Sở hữu trí tuệ Việt Nam</strong> và bổ sung giải pháp sử dụng công cụ mã nguồn mở.</td></tr>' +
         '</tbody></table></div></div>',
       labHtml:
-        '<div class="minilab-shell"><div class="minilab-header"><div><span class="minilab-badge">MINI-LAB TƯƠNG TÁC · TRACK 06</span><h4 class="minilab-title">6 THẺ LẬT 3D &mdash; BỘ NGUYÊN TẮC SỬ DỤNG AI CÓ TRÁCH NHIỆM</h4><p class="minilab-sub">Bấm vào từng thẻ bên dưới để lật 3D 180&deg; và đọc chi tiết từng nguyên tắc đạo đức AI mà em cam kết thực hiện.</p></div><button type="button" class="win-act-btn" data-b6-flip-all="open">Lật tất cả thẻ &#8635;</button></div>' +
+        '<div class="minilab-shell"><div class="minilab-header"><div><span class="minilab-badge">MINI-LAB TƯƠNG TÁC · TRACK 06</span><h4 class="minilab-title">6 THẺ LẬT 3D &mdash; BỘ NGUYÊN TẮC SỬ DỤNG AI CÓ TRÁCH NHIỆM</h4><p class="minilab-sub">Bấm vào từng thẻ bên dưới để lật 3D 180&deg; và đọc chi tiết từng nguyên tắc đạo đức AI mà em cam kết thực hiện.</p></div><button type="button" class="win-act-btn inline-icon-wrap" data-b6-flip-all="open">' + SVG_RESET + '<span>Lật tất cả thẻ</span></button></div>' +
         '<div class="ethics-flip-grid" data-b6-grid></div></div>',
       bindLab: function (container) {
         const grid = container.querySelector('[data-b6-grid]');
         if (grid) {
           grid.innerHTML = BAI6_PRINCIPLES.map(function (p) {
-            return '<button type="button" class="ethics-flip-card" aria-pressed="false"><div class="ethics-flip-inner"><div class="ethics-face ethics-face-front"><span class="ethics-num">' + p.num + '</span><span class="ethics-front-title">' + escapeHtml(p.title) + '</span><span class="ethics-flip-hint">Bấm để lật xem chi tiết &#8635;</span></div><div class="ethics-face ethics-face-back"><p class="ethics-back-text">' + escapeHtml(p.desc) + '</p><span class="ethics-back-ref">' + escapeHtml(p.ref) + '</span></div></div></button>';
+            return '<button type="button" class="ethics-flip-card" aria-pressed="false"><div class="ethics-flip-inner"><div class="ethics-face ethics-face-front"><span class="ethics-num">' + p.num + '</span><span class="ethics-front-title">' + escapeHtml(p.title) + '</span><span class="ethics-flip-hint inline-icon-wrap"><span>Bấm để lật xem chi tiết</span>' + SVG_RESET + '</span></div><div class="ethics-face ethics-face-back"><p class="ethics-back-text">' + escapeHtml(p.desc) + '</p><span class="ethics-back-ref">' + escapeHtml(p.ref) + '</span></div></div></button>';
           }).join('');
         }
         container.addEventListener('click', function (ev) {
@@ -1390,7 +1405,7 @@
               card.setAttribute('aria-pressed', String(shouldFlip));
             });
             flipAllBtn.setAttribute('data-b6-flip-all', shouldFlip ? 'close' : 'open');
-            flipAllBtn.textContent = shouldFlip ? 'Úp lại tất cả thẻ ↺' : 'Lật tất cả thẻ ↻';
+            flipAllBtn.innerHTML = (shouldFlip ? SVG_RESTORE : SVG_RESET) + '<span>' + (shouldFlip ? 'Úp lại tất cả thẻ' : 'Lật tất cả thẻ') + '</span>';
             return;
           }
           const card = ev.target.closest('.ethics-flip-card');
@@ -1429,10 +1444,16 @@
      ======================================================================= */
   function syncModalTabButtons(tabName) {
     modalTabBtns.forEach(function (btn) {
-      const match = btn.getAttribute('data-modal-tab') === tabName;
-      btn.classList.toggle('is-active', match);
-      btn.setAttribute('aria-selected', String(match));
+      btn.classList.remove('is-active');
+      btn.setAttribute('aria-selected', 'false');
     });
+    const activeBtn = modalTabBtns.find(function (btn) {
+      return btn.getAttribute('data-modal-tab') === tabName;
+    });
+    if (activeBtn) {
+      activeBtn.classList.add('is-active');
+      activeBtn.setAttribute('aria-selected', 'true');
+    }
   }
 
   function renderActiveModalTab(index, tabName) {
@@ -1569,8 +1590,22 @@
   }
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalPrev) modalPrev.addEventListener('click', function () { if (activeProjectIndex > 0) populateProjectModal(activeProjectIndex - 1); });
-  if (modalNext) modalNext.addEventListener('click', function () { if (activeProjectIndex < projectCards.length - 1) populateProjectModal(activeProjectIndex + 1); });
+  if (modalPrev) {
+    modalPrev.addEventListener('click', function () {
+      if (activeProjectIndex > 0) {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        populateProjectModal(activeProjectIndex - 1);
+      }
+    });
+  }
+  if (modalNext) {
+    modalNext.addEventListener('click', function () {
+      if (activeProjectIndex < projectCards.length - 1) {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        populateProjectModal(activeProjectIndex + 1);
+      }
+    });
+  }
   if (modal) {
     modal.addEventListener('click', function (ev) {
       if (ev.target === modal) closeModal();
@@ -1990,6 +2025,18 @@
     return CAT_DIALOGUES.reflection;
   }
 
+  function syncCatFooterOffset() {
+    if (!catMascot || !siteFooter) return;
+    const footerRect = siteFooter.getBoundingClientRect();
+    const overlap = Math.max(0, window.innerHeight - footerRect.top);
+    const lift = overlap > 0 ? Math.min(overlap + 14, 150) : 0;
+    catMascot.style.setProperty('--cat-footer-lift', -lift + 'px');
+  }
+
+  window.addEventListener('scroll', syncCatFooterOffset, { passive: true });
+  window.addEventListener('resize', syncCatFooterOffset, { passive: true });
+  syncCatFooterOffset();
+
   if (catTrigger && catSpeechBubble && catSpeechText) {
     catTrigger.addEventListener('click', function () {
       triggerCatHop();
@@ -2066,6 +2113,7 @@
     qrModal.hidden = true;
     if (!modal || modal.hidden) document.body.classList.remove('modal-open');
     syncCatVisibility();
+    if (typeof syncCatFooterOffset === 'function') syncCatFooterOffset();
   }
 
   qrButtons.forEach(function (btn) {
