@@ -33,7 +33,10 @@
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   const printButtons = Array.from(document.querySelectorAll('.js-print-btn'));
 
-  // Turntable (Page 1)
+  // Turntable & Hero (Page 1)
+  const heroStage = document.getElementById('heroStage');
+  const heroTocCol = document.getElementById('heroTocCol');
+  const tocItems = Array.from(document.querySelectorAll('.toc-item'));
   const turntableDeck = document.getElementById('turntableDeck');
   const deckPlayBtn = document.getElementById('deckPlayBtn');
   const deckPlayLabel = document.getElementById('deckPlayLabel');
@@ -78,10 +81,12 @@
   const theEndMessage = document.getElementById('theEndMessage');
 
   // Now Playing Bar
-  const npEq = document.getElementById('npEq');
+  const npStatusLabel = document.getElementById('npStatusLabel');
   const npTitle = document.getElementById('npTitle');
   const npPrevBtn = document.getElementById('npPrevBtn');
   const npNextBtn = document.getElementById('npNextBtn');
+  const npPrevLabel = document.getElementById('npPrevLabel');
+  const npNextLabel = document.getElementById('npNextLabel');
   const npWaveBtn = document.getElementById('npWaveBtn');
   const npStageDots = Array.from(document.querySelectorAll('.np-stage-dot'));
 
@@ -107,7 +112,7 @@
   let currentView = 'ban-dia';
   let activeTrackIdx = 0;
   let activeStageTab = 'overview';
-  let isWavePlaying = true;
+  let isPlaying = false;
   let isFullscreenTrack = false;
   let isInteractingWithSleeve3d = false;
   let activePdfSession = null;
@@ -167,21 +172,28 @@
   }
 
   /* =======================================================================
-     2. TURNTABLE CONTROLS (PLAY/PAUSE & 33⅓ / 45 RPM) + NOW PLAYING BAR
+     2. GLOBAL PLAY/PAUSE STATE + HERO SLIDE-LEFT REVEAL + 33⅓/45 RPM
      ======================================================================= */
-  function setTurntablePlaying(playing) {
-    isWavePlaying = playing;
-    if (turntableDeck) turntableDeck.setAttribute('data-playing', String(playing));
-    if (deckPlayBtn) deckPlayBtn.setAttribute('aria-pressed', String(playing));
-    if (deckPlayLabel) deckPlayLabel.textContent = playing ? 'TẠM DỪNG' : 'PHÁT ALBUM';
-    if (npEq) npEq.classList.toggle('is-active', playing);
-    if (npWaveBtn) npWaveBtn.setAttribute('aria-pressed', String(playing));
+  function setGlobalPlaying(playing) {
+    isPlaying = Boolean(playing);
+    document.body.classList.toggle('is-playing', isPlaying);
+
+    if (turntableDeck) turntableDeck.setAttribute('data-playing', String(isPlaying));
+    if (deckPlayBtn) deckPlayBtn.setAttribute('aria-pressed', String(isPlaying));
+    if (deckPlayLabel) deckPlayLabel.textContent = isPlaying ? 'TẠM DỪNG' : 'PHÁT ALBUM';
+    if (npWaveBtn) npWaveBtn.setAttribute('aria-pressed', String(isPlaying));
+    if (npStatusLabel) npStatusLabel.textContent = isPlaying ? 'NOW SPINNING' : 'PAUSED';
+
+    if (isPlaying && heroStage && heroStage.getAttribute('data-revealed') !== 'true') {
+      heroStage.setAttribute('data-revealed', 'true');
+      if (heroTocCol) heroTocCol.setAttribute('aria-hidden', 'false');
+      tocItems.forEach(function (item) { item.setAttribute('tabindex', '0'); });
+    }
   }
 
   if (deckPlayBtn) {
     deckPlayBtn.addEventListener('click', function () {
-      const isPlaying = turntableDeck && turntableDeck.getAttribute('data-playing') === 'true';
-      setTurntablePlaying(!isPlaying);
+      setGlobalPlaying(!isPlaying);
       triggerCatHop();
     });
   }
@@ -197,11 +209,11 @@
 
   if (npWaveBtn) {
     npWaveBtn.addEventListener('click', function () {
-      setTurntablePlaying(!isWavePlaying);
+      setGlobalPlaying(!isPlaying);
     });
   }
 
-  if (npEq) npEq.classList.add('is-active');
+  setGlobalPlaying(false);
 
   /* =======================================================================
      3. SPA NAVIGATION & NOW PLAYING STATUS SYNC
@@ -224,17 +236,20 @@
   }
 
   function updateNowPlayingLabel() {
-    if (!npTitle) return;
-    if (currentView === 'ban-dia') {
-      npTitle.textContent = 'Bàn Đĩa · Chúc Records VNU1001';
-    } else if (currentView === 'booklet') {
-      npTitle.textContent = 'Booklet · Hồ sơ Nguyễn Thị Chúc (MSV 25031436)';
-    } else if (currentView === 'tracklist') {
-      const tr = TRACKS_META[activeTrackIdx];
-      npTitle.textContent = 'Track 0' + (activeTrackIdx + 1) + ' · ' + (tr ? tr.shortTitle : '');
-    } else {
-      npTitle.textContent = 'Outro · Nhật ký Hậu trường & Bàn trộn Năng lực';
+    if (npTitle) {
+      if (currentView === 'ban-dia') {
+        npTitle.textContent = 'Bàn Đĩa · Chúc Records VNU1001';
+      } else if (currentView === 'booklet') {
+        npTitle.textContent = 'Booklet · Hồ sơ Nguyễn Thị Chúc (MSV 25031436)';
+      } else if (currentView === 'tracklist') {
+        const tr = TRACKS_META[activeTrackIdx];
+        npTitle.textContent = 'Track 0' + (activeTrackIdx + 1) + ' · ' + (tr ? tr.shortTitle : '');
+      } else {
+        npTitle.textContent = 'Outro · Nhật ký Tổng kết & Bàn trộn Năng lực';
+      }
     }
+    if (npPrevLabel) npPrevLabel.textContent = currentView === 'tracklist' ? 'Track trước' : 'Phần trước';
+    if (npNextLabel) npNextLabel.textContent = currentView === 'tracklist' ? 'Track tiếp' : 'Phần tiếp';
   }
 
   function switchView(targetName, updateHash) {
@@ -274,6 +289,11 @@
 
   if (npPrevBtn) {
     npPrevBtn.addEventListener('click', function () {
+      if (currentView === 'tracklist') {
+        const prevTrack = (activeTrackIdx - 1 + TRACKS_META.length) % TRACKS_META.length;
+        selectTrack(prevTrack, true);
+        return;
+      }
       const idx = VIEW_ORDER.indexOf(currentView);
       const prev = VIEW_ORDER[(idx - 1 + VIEW_ORDER.length) % VIEW_ORDER.length];
       switchView(prev, true);
@@ -281,6 +301,11 @@
   }
   if (npNextBtn) {
     npNextBtn.addEventListener('click', function () {
+      if (currentView === 'tracklist') {
+        const nextTrack = (activeTrackIdx + 1) % TRACKS_META.length;
+        selectTrack(nextTrack, true);
+        return;
+      }
       const idx = VIEW_ORDER.indexOf(currentView);
       const next = VIEW_ORDER[(idx + 1) % VIEW_ORDER.length];
       switchView(next, true);
@@ -501,7 +526,7 @@
       labHtml:
         '<div class="minilab-shell"><div class="minilab-header"><div><span class="minilab-badge">PHÒNG THU THỬ · TRACK 01</span><h4 class="minilab-title">MÔ PHỎNG WINDOWS 11 FILE EXPLORER</h4><p class="minilab-sub">Bấm các nút thao tác bên dưới để kiểm chứng trực tiếp sự khác biệt giữa Copy, Cut, Xóa thường, Shift + Delete và Restore.</p></div><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="reset">' + SVG_RESET + '<span>Làm lại từ đầu</span></button></div>' +
         '<p class="minilab-guide-tip"><strong>Gợi ý:</strong> Hãy bấm <strong>&ldquo;Copy vào TaiLieu&rdquo;</strong> hoặc <strong>&ldquo;Cut DiChuyen.txt&rdquo;</strong> trước để kích hoạt các nút Xóa / Khôi phục.</p>' +
-        '<div class="win-window"><div class="win-titlebar"><span class="inline-icon-wrap">' + SVG_FOLDER + '<span>File Explorer &mdash; D:\\ThucHanh_NguyenThiChuc</span></span><span class="win-dots"><i style="background:#D4A359"></i><i style="background:#2D5A4C"></i><i style="background:#C84B31"></i></span></div>' +
+        '<div class="win-window"><div class="win-titlebar"><span class="inline-icon-wrap">' + SVG_FOLDER + '<span>File Explorer &mdash; D:\\ThucHanh_NguyenThiChuc</span></span><span class="win-dots"><i></i><i></i><i></i></span></div>' +
         '<div class="win-addressbar">This PC &rsaquo; New Volume (D:) &rsaquo; ThucHanh_NguyenThiChuc &rsaquo; TaiLieu</div>' +
         '<div class="win-toolbar"><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="copy">' + SVG_COPY + '<span>Copy vào TaiLieu</span></button><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="cut">' + SVG_CUT + '<span>Cut DiChuyen.txt</span></button><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="del">' + SVG_TRASH + '<span>Xóa vào Thùng rác</span></button><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="shiftdel">' + SVG_WARN + '<span>Shift + Delete</span></button><button type="button" class="win-act-btn inline-icon-wrap" data-w1-act="restore">' + SVG_RESTORE + '<span>Khôi phục (Restore)</span></button></div>' +
         '<div class="win-panes"><div class="win-pane"><div class="win-pane-head">D:\\ThucHanh_NguyenThiChuc</div><div data-w1-pane="root"></div></div><div class="win-pane"><div class="win-pane-head">...\\TaiLieu (Thư mục con)</div><div data-w1-pane="tailieu"></div></div><div class="win-pane"><div class="win-pane-head">Recycle Bin (Thùng rác)</div><div data-w1-pane="recycle"></div></div></div>' +
@@ -1265,7 +1290,7 @@
     theEndBtn.addEventListener('click', function () {
       const rect = theEndBtn.getBoundingClientRect();
       if (!prefersReducedMotion) {
-        const colors = ['#C84B31', '#D4A359', '#2D5A4C', '#E8985E', '#FAF7F2'];
+        const colors = ['#E11D48', '#FB7185', '#111113', '#A1A1AA', '#F4F4F5'];
         const glyphs = ['♪', '♫', '✦'];
         for (let i = 0; i < 48; i += 1) {
           const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.7;
@@ -1292,7 +1317,7 @@
      ======================================================================= */
   if (!prefersReducedMotion && cursorCanvas) {
     const ctx = cursorCanvas.getContext('2d');
-    const colors = ['#D4A359', '#C84B31', '#E8985E', '#2D5A4C'];
+    const colors = ['#E11D48', '#FB7185', '#A1A1AA', '#D4D4D8'];
     const sparkles = [];
     let lastX = -100;
     let lastY = -100;
