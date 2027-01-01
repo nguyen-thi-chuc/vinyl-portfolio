@@ -22,8 +22,13 @@
   </script>
 </head>
 <body id="top">
-  <!-- Nền tối giản chuẩn Swiss (ẩn khi in PDF) -->
-  <div class="studio-backdrop print-hide" aria-hidden="true"></div>
+  <!-- Không gian phòng nghe đĩa có chiều sâu: Film grain + Lưới tần số + Đèn Spotlight + Sóng âm nền (ẩn khi in PDF) -->
+  <div class="studio-backdrop print-hide" aria-hidden="true">
+    <div class="analog-grain"></div>
+    <div class="freq-grid-layer"></div>
+    <div class="studio-spotlight" id="studioSpotlight"></div>
+    <canvas id="ambient-wave-canvas"></canvas>
+  </div>
 
   <a class="skip-link" href="#viewsStage">Chuyển tới nội dung chính</a>
 
@@ -137,6 +142,8 @@
               </div>
 
               <div class="platter-bay">
+                <span class="strobe-dot" aria-hidden="true"></span>
+                <span class="needle-ripple" id="needleRipple" aria-hidden="true"></span>
                 <div class="platter-rim">
                   <div class="vinyl-platter" id="vinylPlatter">
                     <div class="platter-grooves"></div>
@@ -372,15 +379,15 @@
                 <span class="mono-kicker">09 CHANNELS</span>
               </div>
               <div class="mixer-pad-grid" aria-label="9 công cụ công nghệ số và AI đã sử dụng">
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 01</span><strong>Windows File Explorer</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 02</span><strong>Google Scholar</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 03</span><strong>ChatGPT</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 04</span><strong>Google Gemini</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 05</span><strong>Canva AI</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 06</span><strong>Google Workspace (Docs · Meet · Drive)</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 07</span><strong>Trello</strong></div>
-                <div class="mixer-pad"><span class="pad-led"></span><span class="pad-ch">CH 08</span><strong>GitHub Pages</strong></div>
-                <div class="mixer-pad pad-highlight"><span class="pad-led"></span><span class="pad-ch">CH 09</span><strong>Anti Gravity</strong></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 01</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Windows File Explorer</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 02</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Google Scholar</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 03</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>ChatGPT</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 04</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Google Gemini</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 05</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Canva AI</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 06</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Google Workspace (Docs · Meet · Drive)</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 07</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Trello</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad"><div class="mixer-ch-top"><span class="pad-ch">CH 08</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>GitHub Pages</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
+                <div class="mixer-pad pad-highlight"><div class="mixer-ch-top"><span class="pad-ch">CH 09</span><span class="pad-vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad-led"></span></div><strong>Anti Gravity</strong><div class="mixer-db-bar" aria-hidden="true"><span></span></div></div>
               </div>
             </div>
           </div>
@@ -658,11 +665,16 @@
           </div>
         </article>
 
-        <!-- 03. GHI CHÚ PHÒNG THU — HAI THẺ NHÃN BĂNG CASSETTE SONG SONG -->
+        <!-- 03. GHI CHÚ PHÒNG THU — HAI THẺ NHÃN BĂNG CASSETTE CÓ CUỘN BĂNG XOAY -->
         <div class="cassette-pair">
           <article class="cassette-card cassette-side-a">
             <div class="cassette-stripe">
               <span>CASSETTE A &middot; 03A</span>
+              <span class="cassette-reels" aria-hidden="true">
+                <svg class="tape-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="3" x2="12" y2="9"></line><line x1="12" y1="15" x2="12" y2="21"></line><line x1="3" y1="12" x2="9" y2="12"></line><line x1="15" y1="12" x2="21" y2="12"></line></svg>
+                <span class="tape-bridge"></span>
+                <svg class="tape-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="3" x2="12" y2="9"></line><line x1="12" y1="15" x2="12" y2="21"></line><line x1="3" y1="12" x2="9" y2="12"></line><line x1="15" y1="12" x2="21" y2="12"></line></svg>
+              </span>
               <span>ĐIỂM TÂM ĐẮC NHẤT</span>
             </div>
             <div class="cassette-body">
@@ -677,6 +689,11 @@
           <article class="cassette-card cassette-side-b">
             <div class="cassette-stripe">
               <span>CASSETTE B &middot; 03B</span>
+              <span class="cassette-reels" aria-hidden="true">
+                <svg class="tape-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="3" x2="12" y2="9"></line><line x1="12" y1="15" x2="12" y2="21"></line><line x1="3" y1="12" x2="9" y2="12"></line><line x1="15" y1="12" x2="21" y2="12"></line></svg>
+                <span class="tape-bridge"></span>
+                <svg class="tape-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="3" x2="12" y2="9"></line><line x1="12" y1="15" x2="12" y2="21"></line><line x1="3" y1="12" x2="9" y2="12"></line><line x1="15" y1="12" x2="21" y2="12"></line></svg>
+              </span>
               <span>THÁCH THỨC &amp; CÁCH VƯỢT QUA</span>
             </div>
             <div class="cassette-body">
@@ -722,6 +739,7 @@
                   <div class="cube-face cube-face-5"><span class="cube-track-tag">TRACK 06 &middot; MỤC 6.4</span><strong class="cube-face-heading">ĐẠO ĐỨC &amp; AI</strong><p class="cube-face-text">Thông tư 49/2026 &middot; Nhật ký 3 Prompt &middot; 6 nguyên tắc liêm chính học thuật</p></div>
                 </div>
               </div>
+              <div class="cube-float-shadow" aria-hidden="true"></div>
               <span class="interactive-3d-hint">
                 <span>Kéo để xoay 3D</span>
                 <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
@@ -735,25 +753,28 @@
             <div class="card-kicker-row">
               <span class="mono-kicker">ALBUM TIMELINE &middot; BẤM MỐC ĐỂ NHẢY THẲNG SANG TRACKLIST</span>
             </div>
-            <ol class="scrubber-stops">
+            <div class="timeline-track-wrap">
+              <div class="timeline-pulse-line" aria-hidden="true"><span class="timeline-pulse-beam"></span></div>
+              <ol class="scrubber-stops">
               <li><button type="button" class="journey-stop" data-jump-track="0"><span class="stop-disc stop-terracotta">01</span><span class="stop-info"><strong>Track 01</strong><span>Tổ chức tệp</span></span></button></li>
               <li><button type="button" class="journey-stop" data-jump-track="1"><span class="stop-disc stop-olive">02</span><span class="stop-info"><strong>Track 02</strong><span>Tìm kiếm học thuật</span></span></button></li>
               <li><button type="button" class="journey-stop" data-jump-track="2"><span class="stop-disc stop-brass">03</span><span class="stop-info"><strong>Track 03</strong><span>Viết Prompt</span></span></button></li>
               <li><button type="button" class="journey-stop" data-jump-track="3"><span class="stop-disc stop-terracotta">04</span><span class="stop-info"><strong>Track 04</strong><span>Hợp tác số</span></span></button></li>
               <li><button type="button" class="journey-stop" data-jump-track="4"><span class="stop-disc stop-olive">05</span><span class="stop-info"><strong>Track 05</strong><span>AI sáng tạo</span></span></button></li>
               <li><button type="button" class="journey-stop" data-jump-track="5"><span class="stop-disc stop-brass">06</span><span class="stop-info"><strong>Track 06</strong><span>Đạo đức AI</span></span></button></li>
-            </ol>
+              </ol>
+            </div>
           </div>
         </section>
 
         <!-- HIDDEN TRACK: LỜI CẢM ƠN & REPLAY ALBUM · THE END -->
         <div class="studio-card hidden-track-card">
-          <span class="hidden-track-ornament" aria-hidden="true">
+          <div class="hidden-track-ornament" aria-hidden="true">
             <svg class="ornament-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
             <svg class="ornament-icon ornament-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path></svg>
             <svg class="ornament-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-          </span>
-          <span class="mono-kicker">HIDDEN TRACK &middot; CLOSING NOTE</span>
+          </div>
+          <span class="mono-kicker hidden-track-kicker">HIDDEN TRACK &middot; CLOSING NOTE</span>
           <p class="reflection-gratitude-text">
             Em xin chân thành cảm ơn sự hướng dẫn và giảng dạy của các thầy cô giảng viên!
           </p>

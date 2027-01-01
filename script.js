@@ -38,6 +38,9 @@
   const heroTocCol = document.getElementById('heroTocCol');
   const tocItems = Array.from(document.querySelectorAll('.toc-item'));
   const turntableDeck = document.getElementById('turntableDeck');
+  const studioSpotlight = document.getElementById('studioSpotlight');
+  const needleRipple = document.getElementById('needleRipple');
+  const ambientWaveCanvas = document.getElementById('ambient-wave-canvas');
   const deckPlayBtn = document.getElementById('deckPlayBtn');
   const deckPlayLabel = document.getElementById('deckPlayLabel');
   const rpmReadout = document.getElementById('rpmReadout');
@@ -113,6 +116,8 @@
   let activeTrackIdx = 0;
   let activeStageTab = 'overview';
   let isPlaying = false;
+  let currentRpm = 33;
+  let hasInitializedTrack = false;
   let isFullscreenTrack = false;
   let isInteractingWithSleeve3d = false;
   let activePdfSession = null;
@@ -184,11 +189,35 @@
     if (npWaveBtn) npWaveBtn.setAttribute('aria-pressed', String(isPlaying));
     if (npStatusLabel) npStatusLabel.textContent = isPlaying ? 'NOW SPINNING' : 'PAUSED';
 
+    if (isPlaying && needleRipple && !prefersReducedMotion) {
+      window.setTimeout(function () {
+        if (!isPlaying || !needleRipple) return;
+        needleRipple.classList.remove('is-firing');
+        void needleRipple.offsetWidth;
+        needleRipple.classList.add('is-firing');
+      }, 320);
+    }
+
     if (isPlaying && heroStage && heroStage.getAttribute('data-revealed') !== 'true') {
       heroStage.setAttribute('data-revealed', 'true');
       if (heroTocCol) heroTocCol.setAttribute('aria-hidden', 'false');
       tocItems.forEach(function (item) { item.setAttribute('tabindex', '0'); });
     }
+  }
+
+  // Hero 3D Mouse Parallax (Turntable + Studio Spotlight)
+  if (!prefersReducedMotion && heroStage && turntableDeck) {
+    window.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch' || currentView !== 'ban-dia') return;
+      const nx = (ev.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      const ny = (ev.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      turntableDeck.style.setProperty('--deck-rx', (-ny * 3.5).toFixed(2) + 'deg');
+      turntableDeck.style.setProperty('--deck-ry', (nx * 4.2).toFixed(2) + 'deg');
+      if (studioSpotlight) {
+        studioSpotlight.style.setProperty('--spot-x', (nx * 26).toFixed(1) + 'px');
+        studioSpotlight.style.setProperty('--spot-y', (ny * 20).toFixed(1) + 'px');
+      }
+    }, { passive: true });
   }
 
   if (deckPlayBtn) {
@@ -201,6 +230,7 @@
   rpmBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       const val = btn.getAttribute('data-rpm-val') || '33';
+      currentRpm = parseInt(val, 10) || 33;
       rpmBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
       if (turntableDeck) turntableDeck.setAttribute('data-rpm', val);
       if (rpmReadout) rpmReadout.textContent = val === '45' ? '45 RPM' : '33⅓ RPM';
@@ -344,11 +374,9 @@
       const normY = ((s3d.rotY % 360) + 360) % 360;
       avatarSleeve3d.setAttribute('aria-pressed', String(normY > 90 && normY < 270));
       if (sleeve3dGlare) {
-        const gx = Math.max(10, Math.min(90, 50 + Math.sin((s3d.rotY * Math.PI) / 180) * 38));
-        const gy = Math.max(10, Math.min(90, 50 - Math.sin((s3d.rotX * Math.PI) / 180) * 38));
-        const op = Math.min(0.85, 0.28 + (Math.abs(s3d.velX) + Math.abs(s3d.velY)) * 0.06 + (s3d.isDragging ? 0.2 : 0));
-        sleeve3dGlare.style.setProperty('--s3d-glare-x', gx.toFixed(1) + '%');
-        sleeve3dGlare.style.setProperty('--s3d-glare-y', gy.toFixed(1) + '%');
+        const angle = 115 + Math.sin((s3d.rotY * Math.PI) / 180) * 55 + Math.sin((s3d.rotX * Math.PI) / 180) * 25;
+        const op = Math.min(0.85, 0.22 + (Math.abs(s3d.velX) + Math.abs(s3d.velY)) * 0.06 + (s3d.isDragging ? 0.24 : 0));
+        sleeve3dGlare.style.setProperty('--s3d-glare-angle', angle.toFixed(1) + 'deg');
         sleeve3dGlare.style.setProperty('--s3d-glare-o', op.toFixed(2));
       }
     }
@@ -1047,13 +1075,25 @@
 
   function selectTrack(idx, resetToOverview) {
     if (idx < 0 || idx >= TRACKS_META.length) return;
+    const shouldAnimateSwap = hasInitializedTrack && !prefersReducedMotion;
+    hasInitializedTrack = true;
     activeTrackIdx = idx;
     const meta = TRACKS_META[idx];
 
     trackRows.forEach(function (row) {
       row.classList.toggle('is-active', parseInt(row.getAttribute('data-track-index') || '-1', 10) === idx);
     });
-    if (stageVinylSpin) stageVinylSpin.innerHTML = '<span>' + meta.num + '</span>';
+
+    if (shouldAnimateSwap && stageVinylSpin) {
+      stageVinylSpin.classList.add('is-swapping');
+      window.setTimeout(function () {
+        stageVinylSpin.innerHTML = '<span>' + meta.num + '</span>';
+        stageVinylSpin.classList.remove('is-swapping');
+      }, 150);
+    } else if (stageVinylSpin) {
+      stageVinylSpin.innerHTML = '<span>' + meta.num + '</span>';
+    }
+
     if (stageTrackBadge) stageTrackBadge.textContent = 'TRACK ' + meta.num + ' · ' + meta.section + ' · ' + meta.file.toUpperCase();
     if (stageTrackTitle) stageTrackTitle.textContent = meta.title;
     if (trackPrevBtn) trackPrevBtn.disabled = idx === 0;
@@ -1061,6 +1101,11 @@
 
     updateNowPlayingLabel();
     renderStageTab(idx, resetToOverview ? 'overview' : activeStageTab);
+    if (shouldAnimateSwap && stageBody) {
+      stageBody.classList.remove('is-swapping');
+      void stageBody.offsetWidth;
+      stageBody.classList.add('is-swapping');
+    }
   }
 
   trackRows.forEach(function (row) {
@@ -1275,7 +1320,14 @@
         ctx.save();
         ctx.globalAlpha = Math.min(1, p.life / 24);
         ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
-        if (p.kind === 'note') {
+        if (p.kind === 'ring') {
+          p.r += p.vr;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        } else if (p.kind === 'note') {
           ctx.font = '700 ' + Math.round(p.size * 1.9) + 'px Georgia, serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.glyph, 0, 0);
         } else {
@@ -1290,14 +1342,19 @@
     theEndBtn.addEventListener('click', function () {
       const rect = theEndBtn.getBoundingClientRect();
       if (!prefersReducedMotion) {
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
         const colors = ['#E11D48', '#FB7185', '#111113', '#A1A1AA', '#F4F4F5'];
         const glyphs = ['♪', '♫', '✦'];
+        // 2 vòng sóng âm lan tỏa toàn màn hình
+        particles.push({ x: cx, y: cy, vx: 0, vy: 0, gravity: 0, size: 10, rot: 0, vRot: 0, color: '#E11D48', kind: 'ring', r: 16, vr: 14, life: 44 });
+        particles.push({ x: cx, y: cy, vx: 0, vy: 0, gravity: 0, size: 10, rot: 0, vRot: 0, color: '#FB7185', kind: 'ring', r: 4, vr: 10, life: 54 });
         for (let i = 0; i < 48; i += 1) {
           const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.7;
           const speed = 4.6 + Math.random() * 6.4;
           particles.push({
-            x: rect.left + rect.width / 2 + (Math.random() - 0.5) * 32,
-            y: rect.top + rect.height / 2,
+            x: cx + (Math.random() - 0.5) * 32,
+            y: cy,
             vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.4,
             gravity: 0.15 + Math.random() * 0.07, size: 7 + Math.random() * 4.5,
             rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.16,
@@ -1313,12 +1370,68 @@
   }
 
   /* =======================================================================
-     9. HIỆU ỨNG SPARKLE / NỐT NHẠC BÁM SÁT CON TRỎ CHUỘT (FIXED POINTERMOVE)
+     9A. LIVE AUDIO WAVEFORM CANVAS NỀN (ĐỒNG BỘ isPlaying & 33⅓/45 RPM)
+     ======================================================================= */
+  if (!prefersReducedMotion && ambientWaveCanvas) {
+    const wCtx = ambientWaveCanvas.getContext('2d');
+    let wavePhase = 0;
+    let currentAmp = 0;
+
+    function resizeWaveCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambientWaveCanvas.width = Math.floor(window.innerWidth * dpr);
+      ambientWaveCanvas.height = Math.floor(window.innerHeight * dpr);
+      if (wCtx) wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeWaveCanvas();
+    window.addEventListener('resize', resizeWaveCanvas, { passive: true });
+
+    function drawAmbientWave() {
+      if (wCtx && !document.hidden) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const targetAmp = isPlaying ? (currentRpm === 45 ? 30 : 19) : 0;
+        currentAmp += (targetAmp - currentAmp) * 0.06;
+        wavePhase += isPlaying ? (currentRpm === 45 ? 0.075 : 0.042) : 0.006;
+
+        wCtx.clearRect(0, 0, w, h);
+        const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+        const baseY = h * 0.78;
+
+        // Sóng chính (Đỏ Cherry tinh tế)
+        wCtx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const y = baseY + Math.sin(x * 0.0085 + wavePhase) * currentAmp + Math.sin(x * 0.019 - wavePhase * 1.4) * (currentAmp * 0.42);
+          if (x === 0) wCtx.moveTo(x, y);
+          else wCtx.lineTo(x, y);
+        }
+        wCtx.strokeStyle = isNight ? 'rgba(251, 113, 133, 0.28)' : 'rgba(225, 29, 72, 0.22)';
+        wCtx.lineWidth = 1.6;
+        wCtx.stroke();
+
+        // Sóng phụ hòa âm (Monochrome nhẹ)
+        wCtx.beginPath();
+        for (let x = 0; x <= w; x += 8) {
+          const y = baseY + 14 + Math.cos(x * 0.0065 - wavePhase * 0.85) * (currentAmp * 0.65);
+          if (x === 0) wCtx.moveTo(x, y);
+          else wCtx.lineTo(x, y);
+        }
+        wCtx.strokeStyle = isNight ? 'rgba(244, 244, 245, 0.1)' : 'rgba(17, 17, 19, 0.09)';
+        wCtx.lineWidth = 1.2;
+        wCtx.stroke();
+      }
+      window.requestAnimationFrame(drawAmbientWave);
+    }
+    window.requestAnimationFrame(drawAmbientWave);
+  }
+
+  /* =======================================================================
+     9B. HIỆU ỨNG CON TRỎ ÂM THANH (NỐT NHẠC + VẠCH SÓNG + CLICK ACOUSTIC RIPPLE)
      ======================================================================= */
   if (!prefersReducedMotion && cursorCanvas) {
     const ctx = cursorCanvas.getContext('2d');
-    const colors = ['#E11D48', '#FB7185', '#A1A1AA', '#D4D4D8'];
     const sparkles = [];
+    const ripples = [];
     let lastX = -100;
     let lastY = -100;
     let sRaf = 0;
@@ -1332,24 +1445,58 @@
     resizeSparkleCanvas();
     window.addEventListener('resize', resizeSparkleCanvas, { passive: true });
 
+    function getCursorPalette() {
+      const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+      return isNight
+        ? ['#FB7185', '#F43F5E', '#F4F4F5', '#A1A1AA']
+        : ['#E11D48', '#BE123C', '#111113', '#52525B'];
+    }
+
     function spawnSparkle(x, y) {
       if (sparkles.length >= 65) sparkles.shift();
+      const palette = getCursorPalette();
+      const roll = Math.random();
       sparkles.push({
         x: x + (Math.random() - 0.5) * 8,
         y: y + (Math.random() - 0.5) * 8,
-        vx: (Math.random() - 0.5) * 0.75,
-        vy: 0.28 + Math.random() * 0.7,
-        size: 3.8 + Math.random() * 3.4,
-        alpha: 0.95,
-        decay: 0.022 + Math.random() * 0.014,
-        isNote: Math.random() < 0.24,
-        color: colors[Math.floor(Math.random() * colors.length)]
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: -0.35 - Math.random() * 0.55,
+        size: 4.2 + Math.random() * 3.5,
+        alpha: 0.92,
+        decay: 0.024 + Math.random() * 0.012,
+        kind: roll < 0.42 ? 'note' : roll < 0.72 ? 'bar' : 'star',
+        glyph: Math.random() < 0.5 ? '♪' : '♫',
+        color: palette[Math.floor(Math.random() * palette.length)]
       });
+    }
+
+    function spawnAcousticRipple(x, y) {
+      const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+      const accent = isNight ? '#FB7185' : '#E11D48';
+      ripples.push({ x: x, y: y, r: 4, vr: 3.4, alpha: 0.72, color: accent });
+      ripples.push({ x: x, y: y, r: 1, vr: 2.2, alpha: 0.45, color: isNight ? '#F4F4F5' : '#111113' });
+      if (!sRaf) sRaf = window.requestAnimationFrame(stepSparkles);
     }
 
     function stepSparkles() {
       if (!ctx) return;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let r = ripples.length - 1; r >= 0; r -= 1) {
+        const rp = ripples[r];
+        rp.r += rp.vr;
+        rp.alpha -= 0.025;
+        if (rp.alpha <= 0.02) { ripples.splice(r, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = rp.alpha;
+        ctx.strokeStyle = rp.color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       for (let i = sparkles.length - 1; i >= 0; i -= 1) {
         const p = sparkles[i];
         p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
@@ -1358,36 +1505,44 @@
         ctx.translate(p.x, p.y);
         ctx.globalAlpha = p.alpha;
         ctx.fillStyle = p.color;
-        if (p.isNote) {
-          ctx.font = '700 ' + Math.round(p.size * 2.2) + 'px Georgia, serif';
+        if (p.kind === 'note') {
+          ctx.font = '700 ' + Math.round(p.size * 2.1) + 'px "Be Vietnam Pro", sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('♪', 0, 0);
+          ctx.fillText(p.glyph, 0, 0);
+        } else if (p.kind === 'bar') {
+          ctx.fillRect(-1.2, -p.size, 2.4, p.size * 2);
         } else {
           ctx.beginPath();
           const rOut = p.size; const rIn = p.size * 0.3;
           for (let k = 0; k < 8; k += 1) {
-            const r = k % 2 === 0 ? rOut : rIn;
+            const rad = k % 2 === 0 ? rOut : rIn;
             const a = (k * Math.PI) / 4;
-            if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
           }
           ctx.closePath();
           ctx.fill();
         }
         ctx.restore();
       }
-      if (sparkles.length > 0) sRaf = window.requestAnimationFrame(stepSparkles);
+
+      if (sparkles.length > 0 || ripples.length > 0) sRaf = window.requestAnimationFrame(stepSparkles);
       else sRaf = 0;
     }
 
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) >= 14) {
+      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) >= 16) {
         spawnSparkle(e.clientX, e.clientY);
         lastX = e.clientX;
         lastY = e.clientY;
         if (!sRaf) sRaf = window.requestAnimationFrame(stepSparkles);
       }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      spawnAcousticRipple(e.clientX, e.clientY);
     }, { passive: true });
   }
 
